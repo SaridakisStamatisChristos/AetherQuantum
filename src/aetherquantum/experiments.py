@@ -62,7 +62,7 @@ def wilson(successes,shots,z=1.959963984540054):
     p=successes/shots; d=1+z*z/shots
     mid=(p+z*z/(2*shots))/d
     half=z*sqrt(p*(1-p)/shots+z*z/(4*shots*shots))/d
-    return max(0,mid-half),min(1,mid+half)
+    return (0.0 if successes==0 else max(0,mid-half)), (1.0 if successes==shots else min(1,mid+half))
 
 def sweep(c,parameter,values,spec,observables,*,cancel=None,progress=None):
     if parameter not in dict(c.parameters): raise ValidationError("unknown sweep parameter")
