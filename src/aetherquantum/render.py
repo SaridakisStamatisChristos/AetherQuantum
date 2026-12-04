@@ -153,7 +153,10 @@ def animate(c,spec,path,*,fps=30,duration=6.,cancel=None,progress=None):
     est=estimate(c,spec)
     if est.effective_mode=="trajectory": raise UnsupportedOperation("trajectory animation requires qualified branch playback")
     if len(c.operations)>200: raise ResourceLimit("animation operation cap 200")
-    n=len(c.operations); boundaries=[min(n,int(i*(n+1)/count)) for i in range(count)]
+    n=len(c.operations) if spec.boundary is None else spec.boundary
+    if n and count<2:raise ValidationError("nonempty circuit animation needs at least two frames")
+    boundaries=[min(n,int(i*(n+1)/count)) for i in range(count)]
+    boundaries[-1]=n
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         tmp=Path(tmp); mapping=[]; last=None; frame=None
@@ -180,9 +183,10 @@ def animate(c,spec,path,*,fps=30,duration=6.,cancel=None,progress=None):
                 if proc.poll() is None: proc.kill(); proc.wait()
                 if proc.stdin and not proc.stdin.closed: proc.stdin.close()
         check_cancel(cancel)
-        v=json.loads(subprocess.check_output([probe,"-v","error","-count_frames","-select_streams","v:0","-show_entries","stream=width,height,nb_read_frames","-of","json",str(output)],timeout=120))["streams"][0]
+        v=json.loads(subprocess.check_output([probe,"-v","error","-count_frames","-select_streams","v:0","-show_entries","stream=width,height,nb_read_frames,duration","-of","json",str(output)],timeout=120))["streams"][0]
         if (v["width"],v["height"],int(v["nb_read_frames"]))!=(1920,1080,count):
             raise StorageError("decoded video dimensions or frame count mismatch")
+        if abs(float(v["duration"])-count/fps)>max(.001,1/fps):raise StorageError("decoded video duration mismatch")
         def stamp(t):
             ms=round(t*1000); return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}"
         blocks=[]; i=0
@@ -193,5 +197,12 @@ def animate(c,spec,path,*,fps=30,duration=6.,cancel=None,progress=None):
             i=j
         (tmp/"frames.json").write_text(json.dumps({"fps":fps,"frames":mapping,"decoded":v},indent=2),encoding="utf-8")
         (tmp/"captions.srt").write_text("\n".join(blocks),encoding="utf-8")
-        os.replace(tmp/"frames.json",side); os.replace(tmp/"captions.srt",captions); os.replace(output,path)
+        # Same-filesystem exclusive publication; roll back only files created by us.
+        published=[]
+        try:
+            for src,dst in ((tmp/"frames.json",side),(tmp/"captions.srt",captions),(output,path)):
+                check_cancel(cancel);os.link(src,dst);published.append(dst)
+        except BaseException:
+            for dst in reversed(published):dst.unlink(missing_ok=True)
+            raise
     return path

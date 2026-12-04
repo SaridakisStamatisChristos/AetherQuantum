@@ -112,7 +112,7 @@ def sweep(c,parameter,values,spec,observables,*,cancel=None,progress=None):
                 lo,hi=wilson(plus,spec.shots)
                 rows.append({"index":i,"parameter":parameter,"value":x,"observable":name,
                              "estimate":2*plus/spec.shots-1,"shots":spec.shots,"ci_low":2*lo-1,"ci_high":2*hi-1,
-                             "semantics":"sampled_pauli_expectation","run_hash":r.manifest["scientific_hash"]})
+                             "semantics":"sampled_pauli_expectation","seed":seed,"run_hash":r.manifest["scientific_hash"]})
         else:
             seed=int(np.random.SeedSequence(spec.seed,spawn_key=(i,)).generate_state(1,dtype=np.uint64)[0])
             r=simulate(c,replace(run_spec,bindings=binding,seed=seed),cancel=cancel)
@@ -120,6 +120,6 @@ def sweep(c,parameter,values,spec,observables,*,cancel=None,progress=None):
             for name,pauli in obs:
                 rows.append({"index":i,"parameter":parameter,"value":x,"observable":name,
                              "estimate":analyze.expectation(state,pauli),"shots":0,"ci_low":None,"ci_high":None,
-                             "semantics":"exact_model","run_hash":r.manifest["scientific_hash"]})
+                             "semantics":"exact_model","seed":seed,"run_hash":r.manifest["scientific_hash"]})
         if progress: progress(i+1,len(values))
     return {"schema_version":1,"rows":rows,"scientific_hash":hashlib.sha256(canonical(rows)).hexdigest()}

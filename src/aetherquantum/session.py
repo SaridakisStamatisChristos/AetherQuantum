@@ -3,6 +3,8 @@ from dataclasses import replace
 from types import MappingProxyType
 from time import monotonic
 import multiprocessing as mp
+from threading import Thread
+from queue import SimpleQueue, Empty
 from .admission import estimate
 from .reference import simulate, _simulate, trajectory, RunResult, readonly, check_cancel
 from .checkpoints import CheckpointStore, identity
@@ -12,9 +14,11 @@ from .project import simulation_hash
 from .errors import QuantumError, Cancelled, StorageError, ValidationError
 from .experiments import sweep
 
-def snapshot(c,s,boundary,cancel=None,forced=None,checkpoint=None):
-    e=estimate(c,s)
-    if boundary==len(c.operations) and forced is None: return _simulate(c,s,cancel=cancel,checkpoint=checkpoint)
+def snapshot(c,s,boundary,cancel=None,forced=None,checkpoint=None,progress=None):
+    if type(boundary) is not int or not 0<=boundary<=len(c.operations):raise ValidationError('invalid boundary')
+    if s.boundary is not None and boundary!=s.boundary:raise ValidationError('conflicting snapshot boundary')
+    e=estimate(c,replace(s,boundary=None))
+    if boundary==len(c.operations) and forced is None: return _simulate(c,s,cancel=cancel,checkpoint=checkpoint,progress=progress)
     if e.effective_mode=="trajectory":
         # Replay the same indexed last-shot branch, without a new measurement.
         prefix=c.operations[:boundary]
@@ -24,7 +28,7 @@ def snapshot(c,s,boundary,cancel=None,forced=None,checkpoint=None):
                          c.classical_bits,reg,trace,MappingProxyType({"boundary":boundary,"circuit_hash":simulation_hash(c),
                          "seed":s.seed,"branch_probability":p,"shot_index":None if forced is not None else s.shots-1,"status":"snapshot_only"}))
     mode="density" if s.mode=="density" else "statevector"
-    return _simulate(c,replace(s,mode=mode,boundary=boundary),cancel=cancel,checkpoint=checkpoint)
+    return _simulate(c,replace(s,mode=mode,boundary=boundary),cancel=cancel,checkpoint=checkpoint,progress=progress)
 
 def encode_result(r):
     return {"mode":r.mode,"semantics":r.semantics,"statevector":r.statevector,"density":r.density,
@@ -37,26 +41,41 @@ def decode_result(p):
     return RunResult(**p)
 
 def worker(conn,token,c,s,boundary,job,checkpoint=None):
+    last=0.
+    def progress(done,total):
+        nonlocal last
+        now=monotonic()
+        if done==total or now-last>=.1:
+            conn.send(("progress",(done,total)));last=now
     try:
-        if job[0]=="sweep": result=sweep(c,job[1],job[2],s,job[3],cancel=token)
+        if job[0]=="sweep": result=sweep(c,job[1],job[2],s,job[3],cancel=token,progress=progress)
         elif job[0]=="video":
             from .render import animate
-            result=str(animate(c,s,job[1],fps=job[2],duration=job[3],cancel=token))
-        else: result=encode_result(snapshot(c,s,boundary,token,job[1] if len(job)>1 else None,checkpoint))
+            result=str(animate(c,s,job[1],fps=job[2],duration=job[3],cancel=token,progress=progress))
+        else: result=encode_result(snapshot(c,s,boundary,token,job[1] if len(job)>1 else None,checkpoint,progress))
         if token.is_set(): raise Cancelled("cancelled")
         conn.send(("success",result))
     except QuantumError as e: conn.send(("error",{"code":e.code,"message":str(e)}))
     except Exception as e: conn.send(("error",{"code":"worker_failure","message":f"{type(e).__name__}: {e}"}))
     finally: conn.close()
 
+def receive_messages(reader,inbox):
+    # Pipe.recv can block on large payloads; keep it off the Qt event loop.
+    try:
+        while True:
+            msg=reader.recv();inbox.put(msg)
+            if msg[0]!="progress":return
+    except (EOFError,OSError,ValueError):
+        inbox.put(("error",{"code":"worker_exit","message":"worker exited without result"}))
+
 class WorkerSession:
     """One running job and one coalesced preview; no late result accepted."""
     def __init__(self,checkpoint_budget=16*1024**2):
-        self.cache=CheckpointStore(checkpoint_budget);self.ready=None;self.cache_hits=0
+        self.cache=CheckpointStore(checkpoint_budget);self.ready=None;self.cache_hits=0;self.progress=None
         self.ctx=mp.get_context("spawn")
         self.generation=0; self.active=None; self.pending=None
     def invalidate(self,clear_cache=True):
-        self.generation+=1; self.pending=None;self.ready=None
+        self.generation+=1; self.pending=None;self.ready=None;self.progress=None
         if clear_cache:self.cache.clear()
         if self.active:
             self.active["token"].set()
@@ -90,7 +109,8 @@ class WorkerSession:
         try: proc.start()
         except BaseException: reader.close();writer.close();raise
         writer.close()
-        self.active={"generation":generation,"proc":proc,"reader":reader,"token":token,"cancel_at":None,"job":job,"key":key,"boundary":b,"limit":limit}
+        inbox=SimpleQueue();receiver=Thread(target=receive_messages,args=(reader,inbox),daemon=True);receiver.start()
+        self.active={"generation":generation,"proc":proc,"reader":reader,"token":token,"cancel_at":None,"job":job,"key":key,"boundary":b,"limit":limit,"inbox":inbox,"receiver":receiver}
     def poll(self):
         if self.ready is not None:
             result=self.ready;self.ready=None;return result
@@ -99,18 +119,21 @@ class WorkerSession:
             self._start();return None
         proc=a["proc"]; reader=a["reader"]
         message=None
-        if reader.poll():
-            try: message=reader.recv()
-            except EOFError: message=("error",{"code":"worker_exit","message":"worker exited without result"})
-        elif a["cancel_at"] is not None and monotonic()-a["cancel_at"]>=2:
-            proc.terminate();message=("error",{"code":"cancelled","message":"cancelled"})
-        elif not proc.is_alive():
-            message=("error",{"code":"worker_exit","message":"worker exited without result"})
+        if a["cancel_at"] is not None and monotonic()-a["cancel_at"]>=2:
+            if proc.is_alive():proc.terminate()
+            message=("error",{"code":"cancelled","message":"cancelled"})
+        else:
+            while True:
+                try:item=a["inbox"].get_nowait()
+                except Empty:break
+                if item[0]=="progress":
+                    if a["generation"]==self.generation and not a["token"].is_set():self.progress=item[1]
+                else:message=item;break
         if message is None: return None
         proc.join(timeout=.2)
         if proc.is_alive(): proc.terminate();proc.join(timeout=2)
         if proc.is_alive(): proc.kill();proc.join(timeout=2)
-        reader.close();proc.close();self.active=None
+        a["receiver"].join(timeout=1);reader.close();proc.close();self.active=None
         current=a["generation"]==self.generation and not a["token"].is_set()
         self._start()
         if current:
@@ -126,4 +149,4 @@ class WorkerSession:
             a=self.active;p=a["proc"];p.join(timeout=2)
             if p.is_alive(): p.terminate();p.join(timeout=2)
             if p.is_alive(): p.kill();p.join(timeout=2)
-            a["reader"].close();p.close();self.active=None
+            a["receiver"].join(timeout=1);a["reader"].close();p.close();self.active=None

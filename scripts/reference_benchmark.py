@@ -10,6 +10,15 @@ from aetherquantum.experiments import load_experiment,sweep
 from aetherquantum.errors import ResourceLimit
 from aetherquantum.render import animate
 
+def verify_ideal_result(c,r):
+    assert abs(np.vdot(r.statevector,r.statevector).real-1)<1e-10
+    # Independent product-state analytic amplitudes, including repeated rotations.
+    a=np.ones(1,complex)
+    for q in range(c.qubits):
+        theta=.2*sum(op.qubits==(q,) for op in c.operations)
+        a=np.kron([np.cos(theta/2),np.sin(theta/2)],a)
+    np.testing.assert_allclose(r.statevector,a,atol=1e-10,rtol=0)
+
 def workloads(root):
     def seq(n,m):
         return replace(Circuit.empty(n),operations=tuple(Operation("gate",(i%n,),"ry",(.2,)) for i in range(m)))
@@ -17,13 +26,7 @@ def workloads(root):
     c12=seq(12,200);c18=seq(18,100);c8=seq(8,30)
     e=load_experiment("bloch")
     def ideal(c):
-        r=simulate(c);assert abs(np.vdot(r.statevector,r.statevector).real-1)<1e-10
-        # Independent product-state analytic amplitudes, including repeated rotations.
-        a=np.ones(1,complex)
-        for q in range(c.qubits):
-            theta=.2*sum(op.qubits==(q,) for op in c.operations)
-            a=np.kron([np.cos(theta/2),np.sin(theta/2)],a)
-        np.testing.assert_allclose(r.statevector,a,atol=1e-10,rtol=0)
+        return simulate(c)
     def shot():
         r=simulate(bell,RunSpec(mode="terminal_shots",shots=4096))
         assert set(r.counts)=={"00","11"} and sum(r.counts.values())==4096 and abs(r.probability("11")-.5)<1e-10
@@ -56,7 +59,7 @@ def workloads(root):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("out",type=Path);p.add_argument("--reference-machine",required=True,help="Owner-supplied hardware identifier; not independently attested")
-    p.add_argument("--include-video",action="store_true");a=p.parse_args()
+    p.add_argument("--include-video",action="store_true");p.add_argument("--hosted-smoke",action="store_true");a=p.parse_args()
     if a.out.exists():raise SystemExit("output exists")
     a.out.parent.mkdir(parents=True,exist_ok=True)
     proc=psutil.Process()
@@ -66,7 +69,7 @@ def main():
             try:total+=child.memory_info().rss
             except psutil.Error:pass
         return total
-    out={"hardware_label":a.reference_machine,"hosted_ci":bool(os.environ.get("GITHUB_ACTIONS")),"platform":platform.platform(),"cpu":platform.processor(),"logical_cores":psutil.cpu_count(),"physical_cores":psutil.cpu_count(logical=False),"ram_bytes":psutil.virtual_memory().total,"python":sys.version,"numpy":np.__version__,"threads":{k:os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS")},"revision":subprocess.run(["git","rev-parse","HEAD"],capture_output=True,text=True).stdout.strip(),"workloads":{},"unmeasured":["native studio startup","editor input latency","event-loop latency"],"rss_method":"5 ms sampled process-tree RSS; lower bound on instantaneous peak; includes interpreter and children"}
+    out={"hardware_label":a.reference_machine,"qualification_scope":"hosted smoke" if a.hosted_smoke else "owner-labeled reference host","hosted_ci":bool(os.environ.get("GITHUB_ACTIONS")),"platform":platform.platform(),"cpu":platform.processor(),"logical_cores":psutil.cpu_count(),"physical_cores":psutil.cpu_count(logical=False),"ram_bytes":psutil.virtual_memory().total,"python":sys.version,"numpy":np.__version__,"threads":{k:os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS")},"revision":subprocess.run(["git","rev-parse","HEAD"],capture_output=True,text=True).stdout.strip(),"workloads":{},"unmeasured":["native studio startup","editor input latency","event-loop latency"],"rss_method":"5 ms sampled process-tree RSS; lower bound on instantaneous peak; includes interpreter and children"}
     import contextlib,io
     capture=io.StringIO()
     with contextlib.redirect_stdout(capture):np.show_config()
@@ -82,10 +85,14 @@ def main():
                 def sample():
                     while not stop.wait(.005):peak[0]=max(peak[0],rss())
                 t=threading.Thread(target=sample,daemon=True);t.start();start=time.monotonic()
-                try:fn()
+                result=None
+                try:result=fn()
                 except Exception as e:rec["failures"].append({"repeat":i,"error":repr(e)})
                 finally:
                     seconds=time.monotonic()-start;peak[0]=max(peak[0],rss());stop.set();t.join()
+                if result is not None and name in ("state_12q_200g","state_18q_100g"):
+                    try:verify_ideal_result(c,result)
+                    except Exception as e:rec["failures"].append({"repeat":i,"oracle_error":repr(e)})
                 if i>=2:rec["samples"].append({"seconds":seconds,"baseline_rss":baseline,"sampled_peak_rss":peak[0],"sampled_delta_rss":peak[0]-baseline})
                 save()
             vals=[x["seconds"] for x in rec["samples"]]
@@ -93,6 +100,6 @@ def main():
             rec["meets_target"]=not rec["failures"] and rec["median"]<=target
             save()
     save();print(json.dumps(out,indent=2))
-    return 0 if all(x["meets_target"] for x in out["workloads"].values()) else 1
+    return 0 if all(not x["failures"] and (a.hosted_smoke or x["meets_target"]) for x in out["workloads"].values()) else 1
 
 if __name__=="__main__":raise SystemExit(main())

@@ -147,7 +147,7 @@ class Studio(W.QMainWindow):
     def error(self,e):
         self.statusBar().showMessage(str(e));W.QMessageBox.warning(self,"AetherQuantum",str(e))
     def invalidate_result(self,*_):
-        self.session.invalidate();self.result=None;self.playing=False
+        self.session.invalidate();self.result=None;self.playing=False;self.sweep_data=None
         self.statusBar().showMessage("Settings changed • previous observation is stale")
         if self.canvas:self.canvas.setEnabled(False)
     def commit(self,c):
@@ -270,7 +270,10 @@ class Studio(W.QMainWindow):
     def pause(self):self.playing=False
     def poll(self):
         outcome=self.session.poll()
-        if not outcome:return
+        if not outcome:
+            if self.session.active and self.session.progress:
+                done,total=self.session.progress;self.statusBar().showMessage(f'Computing locally • {done}/{total}')
+            return
         status,kind,payload=outcome
         if status=="error":self.playing=False;self.error(payload["message"]);return
         if kind=="video":self.statusBar().showMessage(f"Exported {payload}");return
@@ -294,7 +297,7 @@ class Studio(W.QMainWindow):
         try:
             xs=np.linspace(float(self.sweep_start.text()),float(self.sweep_end.text()),self.sweep_count.value()).tolist()
             self.session.submit(self.circuit,self.spec(),len(self.circuit.operations),("sweep",self.sweep_parameter.text(),xs,[self.sweep_obs.text()]))
-            self.result=None;self.statusBar().showMessage("Computing sweep")
+            self.result=None;self.sweep_data=None;self.statusBar().showMessage("Computing sweep")
         except (QuantumError,ValueError) as e:self.error(e)
     def draw_sweep(self):
         rows=self.sweep_data["rows"];self.sweep_point.setMaximum(len(rows)-1);f=Figure(figsize=(10,6));ax=f.add_subplot()
@@ -306,9 +309,14 @@ class Studio(W.QMainWindow):
     def inspect_sweep_point(self):
         if not self.sweep_data:return
         row=self.sweep_data["rows"][self.sweep_point.value()]
-        bindings=dict(self.spec().bindings);bindings[row["parameter"]]=row["value"]
-        self.bindings.setText(",".join(f"{k}={v}" for k,v in bindings.items()))
-        self.run()
+        # Display the actual stored observation, not an unrelated resampled readout.
+        f=Figure(figsize=(10,6));ax=f.add_subplot()
+        lo,hi=row["ci_low"],row["ci_high"];value=row["estimate"]
+        ax.errorbar([row["value"]],[value],yerr=None if lo is None else [[value-lo],[hi-value]],fmt="o",capsize=6)
+        ax.set(xlabel=row["parameter"],ylabel=row["observable"],ylim=(-1.1,1.1),title=f'Point {row["index"]} • {row["semantics"]}')
+        ax.grid(True);f.text(.05,.04,f'Shots: {row["shots"]} | Seed: {row.get("seed","unrecorded")} | Source: {row["run_hash"][:16]}')
+        self.mount_figure(f)
+        self.statusBar().showMessage(f'Original observation {value:.8g} • no resampling')
     def export(self):
         p,_=W.QFileDialog.getSaveFileName(self,"Export scientific output","","PNG (*.png);;SVG (*.svg);;MP4 (*.mp4);;Run manifest directory (*.aqrun)")
         if not p:return

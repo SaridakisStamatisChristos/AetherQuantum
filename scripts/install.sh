@@ -16,8 +16,9 @@ if [[ -z "$py" ]]; then
 fi
 if [[ -z "$py" ]]; then echo "Python 3.11 or 3.12 required" >&2; exit 3; fi
 "$py" -c 'import sys; assert sys.version_info[:2] in ((3,11),(3,12)), "Python 3.11/3.12 required"'
-if [[ ! -e .venv ]]; then "$py" -m venv .venv; fi
-vp=".venv/bin/python"
+venv="${AETHERQUANTUM_VENV:-.venv}"
+if [[ ! -e "$venv" ]]; then "$py" -m venv "$venv"; fi
+vp="$venv/bin/python"
 "$vp" -c 'import sys; assert sys.version_info[:2] in ((3,11),(3,12)), "Existing venv has incompatible Python"'
 extra="[studio,video]"; [[ "$headless" == 1 ]] && extra=""
 if [[ "$offline" == 1 ]]; then

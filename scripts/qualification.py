@@ -30,7 +30,7 @@ review=[]
 for p in packages:
     n=p["name"].lower().replace("_","-")
     evidence=p["license_expression"] or p["license_classifiers"] or p["license_text"]
-    if n=="aetherquantum":decision="OWNER_LICENSE_REQUIRED"
+    if n=="aetherquantum":decision="PROJECT_MIT_NOTICE_PRESENT" if p["license_expression"]=="MIT" and p["notice_files"] else "PROJECT_LICENSE_EVIDENCE_MISSING"
     elif n.startswith(("pyside6","shiboken6")):decision="QT_MODULE_AND_DISTRIBUTION_REVIEW"
     elif not evidence or not p["notice_files"]:decision="MANUAL_METADATA_OR_NOTICE_REVIEW"
     else:decision="NOTICE_CAPTURED_REVIEW_REQUIRED"

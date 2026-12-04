@@ -2,17 +2,18 @@ param([string]$PythonPath="", [switch]$Headless, [switch]$Offline, [string]$Whee
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 function Check-Exit { if ($LASTEXITCODE -ne 0) { throw "Command failed: $LASTEXITCODE" } }
-if (-not (Test-Path .venv)) {
+$venv = if ($env:AETHERQUANTUM_VENV) { $env:AETHERQUANTUM_VENV } else { ".venv" }
+if (-not (Test-Path $venv)) {
     if ($PythonPath) {
         & $PythonPath -c 'import sys; assert sys.version_info[:2] in ((3,11),(3,12))'; Check-Exit
-        & $PythonPath -m venv .venv; Check-Exit
+        & $PythonPath -m venv $venv; Check-Exit
     } else {
         & py -3.12 -c 'import sys' 2>$null
-        if ($LASTEXITCODE -eq 0) { & py -3.12 -m venv .venv; Check-Exit }
-        else { & py -3.11 -m venv .venv; Check-Exit }
+        if ($LASTEXITCODE -eq 0) { & py -3.12 -m venv $venv; Check-Exit }
+        else { & py -3.11 -m venv $venv; Check-Exit }
     }
 }
-$vp = ".\.venv\Scripts\python.exe"
+$vp = Join-Path $venv "Scripts\python.exe"
 & $vp -c 'import sys; assert sys.version_info[:2] in ((3,11),(3,12)), "Existing venv has incompatible Python"'; Check-Exit
 $extra = if ($Headless) { "" } else { "[studio,video]" }
 if ($Offline) {
