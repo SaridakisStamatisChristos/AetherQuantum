@@ -20,6 +20,8 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       MPLBACKEND: Agg
       PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6

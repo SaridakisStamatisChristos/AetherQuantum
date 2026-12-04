@@ -1,12 +1,13 @@
 """Cross-platform candidate qualification, with captured evidence from actual commands."""
 import json,os,platform,subprocess,sys,time,shutil
 from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8",errors="backslashreplace")
 ROOT=Path.cwd()
 evidence=ROOT/"qualification-evidence";evidence.mkdir(exist_ok=True)
 report={"candidate_sha":os.environ.get("GITHUB_SHA"),"platform":platform.platform(),"python":sys.version,"steps":[],"limitations":["GitHub-hosted CI is not reference hardware","Qt offscreen is not native physical-display acceptance","No runtime network calls are expected; --no-index installation is enforced, physical network disconnection is not asserted","License inventory is metadata evidence, not legal clearance"]}
 def run(name,args,env=None):
     started=time.monotonic()
-    p=subprocess.run([str(x) for x in args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env)
+    p=subprocess.run([str(x) for x in args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=dict(env or os.environ,PYTHONUTF8="1",PYTHONIOENCODING="utf-8"))
     (evidence/(name+".log")).write_bytes(p.stdout)
     print(p.stdout.decode("utf-8",errors="replace"),flush=True)
     report["steps"].append({"name":name,"argv":[str(x) for x in args],"exit_code":p.returncode,"duration_seconds":time.monotonic()-started})

@@ -15,8 +15,8 @@ for dist in sorted(md.distributions(),key=lambda d:(d.metadata.get("Name") or ""
                 notices.append({"path":str(f),"sha256":digest})
     packages.append({"name":name,"version":version,"license_expression":dist.metadata.get("License-Expression"),"license_text":dist.metadata.get("License"),"license_classifiers":[c for c in dist.metadata.get_all("Classifier",[]) if c.startswith("License ::")],"notice_files":notices})
 (root/"dependency-inventory.json").write_text(json.dumps({"sha":os.environ.get("GITHUB_SHA"),"platform":platform.platform(),"python":sys.version,"packages":packages},indent=2),encoding="utf-8")
-(root/"pip-inspect.json").write_bytes(subprocess.check_output([sys.executable,"-m","pip","inspect","--local"]))
-(root/"resolved.txt").write_bytes(subprocess.check_output([sys.executable,"-m","pip","freeze"]))
+(root/"pip-inspect.json").write_bytes(subprocess.check_output([sys.executable,"-X","utf8","-m","pip","inspect","--local"],env=dict(os.environ,PYTHONUTF8="1",PYTHONIOENCODING="utf-8")))
+(root/"resolved.txt").write_bytes(subprocess.check_output([sys.executable,"-X","utf8","-m","pip","freeze"],env=dict(os.environ,PYTHONUTF8="1",PYTHONIOENCODING="utf-8")))
 print(f"Collected metadata for {len(packages)} installed distributions; metadata is evidence, not legal clearance.")
 
 components=[{"type":"library","name":p["name"],"version":p["version"],"purl":"pkg:pypi/"+p["name"].lower().replace("_","-")+"@"+p["version"]} for p in packages]
