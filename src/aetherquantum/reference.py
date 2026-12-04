@@ -257,6 +257,7 @@ def _simulate(c,s=None,*,cancel=None,progress=None,checkpoint=None):
               "estimate":{"peak_bytes":est.peak_bytes,"work":est.work},"status":"complete",
               "diagnostics":{"norm":None if a is None else float(np.vdot(a,a).real),"trace":None if rho is None else float(np.trace(rho).real),"probability_sum":None if p is None else float(p.sum())},
               "backend_version":np.__version__ if s.backend=="reference_cpu" else version("qiskit")}
+    manifest["record_hash"]=hashlib.sha256(canonical({"classical_record":reg,"trace":trace})).hexdigest()
     manifest["array_hashes"]={name:hashlib.sha256(arr.astype(arr.dtype.newbyteorder("<"),copy=False).tobytes()).hexdigest() for name,arr in (("statevector",a),("density",rho),("probabilities",p)) if arr is not None}
     digest=hashlib.sha256(canonical(manifest))
     for arr in (a,rho,p):

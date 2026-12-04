@@ -108,6 +108,7 @@ def load_run(path):
     expected={"statevector":{"statevector","probabilities"},"terminal_shots":{"statevector","probabilities"},"trajectory":{"statevector"},"density":{"density","probabilities"}}
     if mode not in expected or set(a)!=expected[mode] or set(d.get("array_hashes",{}))!=set(a):raise ValidationError("mode/payload mismatch")
     if mode in ("statevector","density") and counts:raise ValidationError("unexpected sampled counts")
+    if "record_hash" in d and d["record_hash"]!=hashlib.sha256(canonical({"classical_record":d.get("classical_record"),"trace":d.get("trace",[])})).hexdigest():raise ValidationError("classical record hash mismatch")
     scientific={k:v for k,v in d.items() if k not in ("scientific_hash","duration_seconds","artifacts","trace","classical_record")}
     digest=hashlib.sha256(canonical(scientific))
     for k in ("statevector","density","probabilities"):
