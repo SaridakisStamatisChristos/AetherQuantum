@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aetherquantum.local/schemas/exchange-v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "aether.exchange/1"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "kind": {
+      "enum": [
+        "quantum.statevector",
+        "quantum.density"
+      ]
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}\\.npy$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 268500992
+        },
+        "dtype": {
+          "const": "complex128"
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "encoding": {
+          "const": "npy"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "bytes",
+        "dtype",
+        "shape",
+        "encoding"
+      ],
+      "additionalProperties": false
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "order": {
+            "const": "qubit0_lsb"
+          },
+          "units": {
+            "const": "dimensionless"
+          }
+        },
+        "required": [
+          "name",
+          "order",
+          "units"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "format",
+    "schema_version",
+    "producer",
+    "kind",
+    "artifact_id",
+    "source_hash",
+    "payload",
+    "axes",
+    "metadata",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

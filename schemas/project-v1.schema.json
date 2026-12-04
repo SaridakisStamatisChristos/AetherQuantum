@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aetherquantum.local/schemas/project-v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "title": {
+      "type": "string"
+    },
+    "circuits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "qubits": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "classical_bits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "global_phase_rad": {
+            "type": "number"
+          },
+          "initial_state": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "basis"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "index"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "product"
+                  },
+                  "factors": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "minItems": 1,
+                    "maxItems": 24
+                  }
+                },
+                "required": [
+                  "kind",
+                  "factors"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "statevector"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "maxItems": 64,
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "statevector",
+                      "density"
+                    ]
+                  },
+                  "asset": {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}\\.npy$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 268500992
+                      },
+                      "dtype": {
+                        "const": "complex128"
+                      },
+                      "shape": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "minItems": 1,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": [
+                      "file",
+                      "sha256",
+                      "bytes",
+                      "dtype",
+                      "shape"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "asset"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "default": {
+                      "type": "number"
+                    },
+                    "lower": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "upper": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "unit": {
+                      "enum": [
+                        "rad",
+                        "dimensionless"
+                      ]
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "default"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "kind": {
+                  "enum": [
+                    "gate",
+                    "measure",
+                    "reset",
+                    "barrier",
+                    "channel"
+                  ]
+                },
+                "qubits": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "uniqueItems": true
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "params": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "parameter": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "parameter"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "maxItems": 3
+                },
+                "cbits": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "uniqueItems": true
+                },
+                "condition": {
+                  "type": "object",
+                  "properties": {
+                    "cbit": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "equals": {
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "required": [
+                    "cbit",
+                    "equals"
+                  ],
+                  "additionalProperties": false
+                },
+                "matrix": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "minItems": 2,
+                    "maxItems": 4
+                  },
+                  "minItems": 2,
+                  "maxItems": 4
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "qubits"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "gate",
+                          "channel"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "gate",
+                      "params"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "measure"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "cbits"
+                    ]
+                  }
+                }
+              ]
+            },
+            "maxItems": 100000
+          }
+        },
+        "required": [
+          "id",
+          "qubits",
+          "operations"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "circuit_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "enum": [
+              "statevector",
+              "terminal_shots",
+              "trajectory",
+              "density"
+            ]
+          },
+          "backend": {
+            "enum": [
+              "reference_cpu",
+              "qiskit_cpu"
+            ]
+          },
+          "shots": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bindings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "precision": {
+            "const": "complex128"
+          }
+        },
+        "required": [
+          "circuit_id",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 10000
+    },
+    "view": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "circuits"
+  ],
+  "additionalProperties": false
+}

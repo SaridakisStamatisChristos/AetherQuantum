@@ -5,6 +5,7 @@ from dataclasses import dataclass, field, asdict
 from .model import Circuit, Operation, Parameter, ParameterDecl, uid, identity, validate_circuit
 from .initial_states import ProductState, ArrayState
 from .assets import encode, writer, loader, atomic_write
+from .schema import validate_structure
 import numpy as np
 import math
 from .errors import ValidationError, StorageError, ResourceLimit
@@ -127,6 +128,7 @@ def save_project(project,path):
     data=canonical({"schema_version":1,"project_id":project.project_id,"title":project.title,
                     "circuits":[circuit_dict(c,store) for c in project.circuits],"runs":project.runs,"view":project.view})
     if len(data)>32*1024**2: raise ResourceLimit("project JSON exceeds 32 MiB")
+    validate_structure(json.loads(data))
     path=Path(path); tmp=None
     try:
         with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
@@ -148,6 +150,7 @@ def load_project(path):
             if isinstance(v,dict):stack.extend((x,depth+1) for x in v.values())
             elif isinstance(v,list):stack.extend((x,depth+1) for x in v)
             elif isinstance(v,float) and not math.isfinite(v):raise ValidationError("nonfinite JSON value")
+        validate_structure(d)
         keys(d,("schema_version","project_id","title","circuits","runs","view"),("schema_version","project_id","circuits"))
         if type(d["schema_version"]) is not int or d["schema_version"]!=1: raise ValidationError("unsupported schema version")
         p=Project(tuple(from_dict(c,loader(Path(path).with_suffix(".assets"))) for c in d["circuits"]),d.get("title","Quantum laboratory"),d["project_id"],tuple(d.get("runs",[])),d.get("view",{}))
