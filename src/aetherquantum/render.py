@@ -6,7 +6,7 @@ import numpy as np
 from .errors import ResourceLimit, ValidationError, DependencyUnavailable, StorageError, UnsupportedOperation
 from .admission import RunSpec
 from .reference import simulate, check_cancel, probabilities, trajectory, estimate, readonly
-from .analysis import bloch, reduced_density, top_probabilities, entanglement_entropy
+from .analysis import bloch, reduced_density, top_probabilities, entanglement_entropy, schmidt, expectation, entropy, purity
 from .model import resolve
 
 def figure(c,result,*,boundary=None,qubit=0,dark=True,camera=(24,35),wire_start=0,gate_start=0):
@@ -26,10 +26,11 @@ def build_figure(c,state,p,counts,semantics,*,boundary,qubit=0,dark=True,camera=
     ink="#e4edf7" if dark else "#142235"; accent="#59d3ef" if dark else "#087d9a"
     orange="#f4b65d" if dark else "#9b5300"; grid="#344b65" if dark else "#bbc9d8"
     fig=Figure(figsize=(16,9),dpi=120,facecolor=bg,layout="constrained")
-    gs=fig.add_gridspec(3,3,height_ratios=[1.35,1,1])
+    gs=fig.add_gridspec(3,4,height_ratios=[1.35,1,1])
     circuit=fig.add_subplot(gs[0,:]); hist=fig.add_subplot(gs[1,0:2]); amp=fig.add_subplot(gs[2,0])
     density=fig.add_subplot(gs[2,1]); sphere=fig.add_subplot(gs[1:,2],projection="3d")
-    for ax in (circuit,hist,amp,density,sphere):
+    correlations=fig.add_subplot(gs[1,3]); spectrum=fig.add_subplot(gs[2,3])
+    for ax in (circuit,hist,amp,density,sphere,correlations,spectrum):
         ax.set_facecolor(panel); ax.tick_params(colors=ink,labelsize=8); ax.title.set_color(ink)
         ax.xaxis.label.set_color(ink); ax.yaxis.label.set_color(ink)
         for sp in ax.spines.values(): sp.set_color(grid)
@@ -98,8 +99,10 @@ def build_figure(c,state,p,counts,semantics,*,boundary,qubit=0,dark=True,camera=
     if state is not None:
         sub=[qubit] if c.qubits==1 else [qubit,(qubit+1)%c.qubits]
         rho=reduced_density(state,sub)
-        img=density.imshow(rho.real,vmin=-1,vmax=1,cmap="RdBu_r")
-        density.set_title(f"Reduced Re(ρ) • {sub}",loc="left",fontsize=10)
+        d=len(rho);combined=np.concatenate((rho.real,np.full((d,1),np.nan),rho.imag),axis=1)
+        img=density.imshow(combined,vmin=-1,vmax=1,cmap="RdBu_r")
+        density.set_xticks([.5*(d-1),d+1+.5*(d-1)],["Re","Im"]);density.set_yticks(range(d))
+        density.set_title(f"Reduced ρ • {sub}",loc="left",fontsize=10)
         fig.colorbar(img,ax=density,fraction=.04,pad=.03).ax.tick_params(colors=ink,labelsize=7)
         v=bloch(state,qubit)
         u=np.linspace(0,2*np.pi,36); t=np.linspace(0,np.pi,19)
@@ -108,8 +111,24 @@ def build_figure(c,state,p,counts,semantics,*,boundary,qubit=0,dark=True,camera=
         sphere.scatter([0],[0],[0],color=orange,s=15)
         sphere.set(xlim=(-1,1),ylim=(-1,1),zlim=(-1,1),xlabel="X",ylabel="Y",zlabel="Z")
         sphere.zaxis.label.set_color(ink); sphere.set_box_aspect((1,1,1)); sphere.view_init(*camera)
-        extra=f" | S={entanglement_entropy(state,[qubit]):.4g} bits (pure bipartition)" if state.ndim==1 else " | ensemble; marginal entropy is not entanglement"
-        sphere.set_title(f"Reduced q{qubit}: ({v[0]:.3f}, {v[1]:.3f}, {v[2]:.3f})"+extra,fontsize=8,color=ink)
+        if c.qubits>=2:
+            # Pair observables on the reduced two-qubit matrix avoid full-system materialization.
+            gridvals=np.array([[expectation(rho,{0:x,1:y}) for y in "XYZ"] for x in "XYZ"])
+            correlations.imshow(gridvals,cmap="RdBu_r",vmin=-1,vmax=1)
+            correlations.set_xticks(range(3),list("XYZ"));correlations.set_yticks(range(3),list("XYZ"))
+            for i,j in np.ndindex(3,3):correlations.text(j,i,f"{gridvals[i,j]:.2f}",ha="center",va="center",fontsize=7,color="#202020" if abs(gridvals[i,j])<.6 else "white")
+            correlations.set(xlabel=f"q{sub[1]}",ylabel=f"q{sub[0]}");correlations.set_title("Pauli correlations",fontsize=10)
+        else:correlations.text(.5,.5,"Two qubits required",ha="center",color=ink,transform=correlations.transAxes);correlations.set_axis_off()
+        marginal_rho=reduced_density(state,[qubit])
+        if state.ndim==1:
+            weights=schmidt(state,[qubit])**2
+            spectrum.bar(range(len(weights)),weights,color=accent);spectrum.set_ylim(0,1.05);spectrum.set_title(f"Schmidt weights • S={entanglement_entropy(state,[qubit]):.3g} bits",fontsize=8)
+        else:
+            spectrum.text(.05,.70,f"Marginal entropy: {entropy(marginal_rho):.3g} bits",color=ink,transform=spectrum.transAxes,fontsize=8)
+            spectrum.text(.05,.48,f"Marginal purity: {purity(marginal_rho):.3g}",color=ink,transform=spectrum.transAxes,fontsize=8)
+            spectrum.text(.05,.22,"Not an entanglement witness",color=orange,transform=spectrum.transAxes,fontsize=8);spectrum.set_axis_off()
+        extra=""
+        sphere.set_title(f"Reduced q{qubit}\n({v[0]:.3f}, {v[1]:.3f}, {v[2]:.3f})",fontsize=9,color=ink)
     return fig
 
 def save_figure(c,result,path,*,dark=True):

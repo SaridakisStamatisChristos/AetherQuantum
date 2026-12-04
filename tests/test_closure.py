@@ -46,3 +46,14 @@ def test_branch_replay():
     final=snapshot(c,s,3)
     assert middle.classical_record==final.classical_record
     assert middle.trace==final.trace[:2]
+
+
+def test_selected_teleportation_branch():
+    c=load_experiment("teleportation").circuit
+    s=RunSpec(mode="trajectory",bindings={"theta":.8,"phi":.4},shots=1)
+    from aetherquantum import analyze
+    for b in range(4):
+        r=snapshot(c,s,len(c.operations),forced=[b])
+        assert abs(r.manifest["branch_probability"]-.25)<1e-10
+        target=simulate(Circuit.empty(1).ry(0,.8).gate("p",[0],.4)).statevector
+        assert analyze.fidelity(target,analyze.reduced_density(r.statevector,[2]))>=1-1e-10

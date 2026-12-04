@@ -63,3 +63,11 @@ def test_catalog_and_sweep():
     np.testing.assert_allclose([x["estimate"] for x in r["rows"]],np.cos(xs),atol=1e-10,rtol=0)
     assert r["scientific_hash"]==sweep(e.circuit,"theta",xs,e.spec,["Z0"])["scientific_hash"]
     assert wilson(0,100)[0]==0 and wilson(100,100)[1]==1
+
+
+def test_constant_and_balanced_deutsch_jozsa():
+    for constant in (0,1):
+        c=deutsch_jozsa(3,mask=0,constant=constant)
+        assert marginal(simulate(c).probabilities,[0,1,2])[0]>1-1e-10
+    c=deutsch_jozsa(3,mask=5)
+    assert marginal(simulate(c).probabilities,[0,1,2])[5]>1-1e-10

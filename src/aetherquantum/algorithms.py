@@ -106,7 +106,7 @@ def superdense(bits=3):
     return c.cx(0,1).h(0).measure([0,1],[1,0])
 
 def teleportation(theta=1.1,phi=.4):
-    c=Circuit.empty(3,2).ry(0,theta).gate("p",[0],phi).h(1).cx(1,2).cx(0,1).h(0)
+    c=replace(Circuit.empty(3,2),parameters=(("theta",number(theta,"theta")),("phi",number(phi,"phi")))).ry(0,Parameter("theta")).gate("p",[0],Parameter("phi")).h(1).cx(1,2).cx(0,1).h(0)
     return c.measure([0,1],[0,1]).gate("x",[2],condition=(1,1)).gate("z",[2],condition=(0,1))
 
 def chsh_circuit(a=0,b=0):

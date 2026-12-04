@@ -5,19 +5,23 @@ from time import monotonic
 import multiprocessing as mp
 from .admission import estimate
 from .reference import simulate, trajectory, RunResult, readonly
+from .project import canonical
+import hashlib
 from .project import simulation_hash
 from .errors import QuantumError, Cancelled, StorageError, ValidationError
 from .experiments import sweep
 
-def snapshot(c,s,boundary,cancel=None):
+def snapshot(c,s,boundary,cancel=None,forced=None):
     e=estimate(c,s)
-    if boundary==len(c.operations): return simulate(c,s,cancel=cancel)
+    if boundary==len(c.operations) and forced is None: return simulate(c,s,cancel=cancel)
     if e.effective_mode=="trajectory":
         # Replay the same indexed last-shot branch, without a new measurement.
-        a,reg,trace,p=trajectory(c,c.operations[:boundary],s,index=s.shots-1,cancel=cancel,trace=True)
-        return RunResult("trajectory","conditional_replayed_branch",readonly(a),None,None,MappingProxyType({}),
+        prefix=c.operations[:boundary]
+        if forced is not None:forced=tuple(forced)[:sum(o.kind in ("measure","reset") for o in prefix)]
+        a,reg,trace,p=trajectory(c,prefix,s,index=s.shots-1,forced=forced,cancel=cancel,trace=True)
+        return RunResult("trajectory","conditional_selected_branch" if forced is not None else "conditional_replayed_branch",readonly(a),None,None,MappingProxyType({}),
                          c.classical_bits,reg,trace,MappingProxyType({"boundary":boundary,"circuit_hash":simulation_hash(c),
-                         "seed":s.seed,"branch_probability":p,"shot_index":s.shots-1}))
+                         "seed":s.seed,"branch_probability":p,"shot_index":None if forced is not None else s.shots-1,"status":"snapshot_only"}))
     mode="density" if s.mode=="density" else "statevector"
     return simulate(c,replace(s,mode=mode,boundary=boundary),cancel=cancel)
 
@@ -37,7 +41,7 @@ def worker(conn,token,c,s,boundary,job):
         elif job[0]=="video":
             from .render import animate
             result=str(animate(c,s,job[1],fps=job[2],duration=job[3],cancel=token))
-        else: result=encode_result(snapshot(c,s,boundary,token))
+        else: result=encode_result(snapshot(c,s,boundary,token,job[1] if len(job)>1 else None))
         if token.is_set(): raise Cancelled("cancelled")
         conn.send(("success",result))
     except QuantumError as e: conn.send(("error",{"code":e.code,"message":str(e)}))
