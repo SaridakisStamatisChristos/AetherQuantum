@@ -5,6 +5,7 @@ from typing import Optional
 import numpy as np
 from .gates import REGISTRY, unitary, kraus
 from .errors import ValidationError, ResourceLimit
+from .initial_states import ProductState, ArrayState, validate_initial
 
 def uid():
     return str(uuid4())
@@ -15,9 +16,10 @@ def integer(v, lo, hi, path):
     return v
 
 def number(v, path):
-    if type(v) not in (int,float) or not isfinite(v):
-        raise ValidationError(f"{path}: expected finite number")
-    return float(v)
+    try:
+        if type(v) not in (int,float) or not isfinite(v):raise ValueError()
+        return float(v)
+    except (ValueError,OverflowError):raise ValidationError(f"{path}: expected finite number") from None
 
 def identity(v):
     try:
@@ -28,6 +30,27 @@ def identity(v):
 @dataclass(frozen=True)
 class Parameter:
     name: str
+
+@dataclass(frozen=True)
+class ParameterDecl:
+    default: float
+    lower: float|None=None
+    upper: float|None=None
+    unit: str="dimensionless"
+    description: str=""
+
+    def resolve(self,value):
+        x=number(value,"parameter")
+        lo=None if self.lower is None else number(self.lower,"lower bound")
+        hi=None if self.upper is None else number(self.upper,"upper bound")
+        if (lo is not None and hi is not None and lo>hi) or (lo is not None and x<lo) or (hi is not None and x>hi):
+            raise ValidationError("parameter outside declared bounds")
+        if self.unit not in ("rad","dimensionless") or not isinstance(self.description,str):
+            raise ValidationError("invalid parameter declaration metadata")
+        return x
+
+def default_value(v):
+    return v.resolve(v.default) if isinstance(v,ParameterDecl) else number(v,"parameter default")
 
 @dataclass(frozen=True)
 class Operation:
@@ -63,6 +86,8 @@ class Circuit:
         return c
 
     def gate(self, name, qubits, *params, condition=None, matrix=None):
+        if matrix is not None and (len(matrix) not in (2,4) or any(len(row)!=len(matrix) for row in matrix)):
+            raise ValidationError("custom matrix must be 2x2 or 4x4")
         mat = None if matrix is None else tuple(tuple(complex(v) for v in row) for row in matrix)
         return self.append(Operation("gate",tuple(qubits),name,tuple(params),condition=condition,matrix=mat))
     def h(self,q): return self.gate("h",(q,))
@@ -78,10 +103,11 @@ class Circuit:
     def channel(self,name,q,p): return self.append(Operation("channel",(q,),name,(p,)))
 
 def resolve(c, op, bindings=None):
-    values=dict(c.parameters)
+    decls=dict(c.parameters)
+    values={k:default_value(v) for k,v in decls.items()}
     for k,v in (bindings or {}).items():
-        if k not in values: raise ValidationError(f"unknown parameter: {k}")
-        values[k]=number(v,k)
+        if k not in values:raise ValidationError(f"unknown parameter: {k}")
+        values[k]=decls[k].resolve(v) if isinstance(decls[k],ParameterDecl) else number(v,k)
     return tuple(number(values[p.name] if isinstance(p,Parameter) and p.name in values else p,"parameter") for p in op.params)
 
 def validate_circuit(c):
@@ -96,7 +122,8 @@ def validate_circuit(c):
         raise ValidationError("invalid parameter declarations")
     for k,v in c.parameters:
         if not isinstance(k,str) or not k: raise ValidationError("parameter name")
-        number(v,k)
+        default_value(v)
+    if not isinstance(c.name,str) or len(c.name)>4096:raise ValidationError("invalid circuit name")
     if type(c.initial_state) is int:
         integer(c.initial_state,0,(1<<c.qubits)-1,"initial basis")
     elif isinstance(c.initial_state,tuple):
@@ -104,13 +131,15 @@ def validate_circuit(c):
         if not all(np.isfinite(x) for x in c.initial_state): raise ValidationError("initial state nonfinite")
         if abs(sum(abs(x)**2 for x in c.initial_state)-1)>1e-10: raise ValidationError("initial state norm")
     else:
-        raise ValidationError("initial state must be basis index or immutable amplitude tuple")
+        validate_initial(c.initial_state,c.qubits)
     seen=set()
     for op in c.operations:
+        if not isinstance(op,Operation) or not isinstance(op.qubits,tuple) or not isinstance(op.params,tuple) or not isinstance(op.cbits,tuple):
+            raise ValidationError("operation must contain immutable tuples")
         identity(op.id)
         if op.id in seen: raise ValidationError("duplicate operation ID")
         seen.add(op.id)
-        if not op.qubits or len(set(op.qubits))!=len(op.qubits):
+        if not op.qubits or any(type(q) is not int for q in op.qubits) or len(set(op.qubits))!=len(op.qubits):
             raise ValidationError("empty or duplicate operands")
         for q in op.qubits: integer(q,0,c.qubits-1,"qubit")
         if op.kind not in ("gate","measure","reset","barrier","channel"):
@@ -134,7 +163,7 @@ def validate_circuit(c):
             if op.gate or op.params or op.matrix is not None: raise ValidationError("unexpected operation fields")
             if op.kind=="reset" and len(op.qubits)!=1: raise ValidationError("reset arity")
         if op.kind=="measure":
-            if len(op.cbits)!=len(op.qubits) or len(set(op.cbits))!=len(op.cbits):
+            if len(op.cbits)!=len(op.qubits) or any(type(b) is not int for b in op.cbits) or len(set(op.cbits))!=len(op.cbits):
                 raise ValidationError("measurement mapping")
             for b in op.cbits: integer(b,0,c.classical_bits-1,"classical bit")
         elif op.cbits:

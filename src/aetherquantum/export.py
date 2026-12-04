@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from .errors import StorageError, ValidationError, ResourceLimit
 from .project import canonical,circuit_dict,from_dict
+from .assets import writer,loader
 
 def hash_file(path):
     h=hashlib.sha256()
@@ -22,7 +23,7 @@ def write_run(c,result,path):
             v=getattr(result,name)
             if v is not None: arrays[name]=v
         np.savez(root/"arrays.npz",**arrays)
-        (root/"circuit.json").write_bytes(canonical(circuit_dict(c)))
+        (root/"circuit.json").write_bytes(canonical(circuit_dict(c,writer(root/"circuit.assets"))))
         (root/"counts.json").write_bytes(canonical(dict(result.counts)))
         with (root/"counts.csv").open("w",newline="",encoding="utf-8") as f:
             w=csv.writer(f);w.writerow(["classical_bits","count"]);w.writerows(sorted(result.counts.items()))
@@ -31,7 +32,7 @@ def write_run(c,result,path):
                 w=csv.writer(f);w.writerow(["basis","probability"])
                 w.writerows((format(i,f"0{c.qubits}b"),format(p,".17g")) for i,p in enumerate(result.probabilities))
         manifest=dict(result.manifest)
-        manifest["artifacts"]={p.name:{"sha256":hash_file(p),"bytes":p.stat().st_size} for p in root.iterdir()}
+        manifest["artifacts"]={p.relative_to(root).as_posix():{"sha256":hash_file(p),"bytes":p.stat().st_size} for p in root.rglob("*") if p.is_file()}
         manifest["trace"]=result.trace
         (root/"manifest.json").write_bytes(canonical(manifest))
         os.replace(root,path)
@@ -54,7 +55,7 @@ def load_run(path):
         p=root/name; m=d["artifacts"][name]
         if p.is_symlink() or not p.is_file() or p.stat().st_size>512*1024**2 or p.stat().st_size!=m["bytes"] or hash_file(p)!=m["sha256"]:
             raise ValidationError("artifact integrity failure: "+name)
-    c=from_dict(read_json(root/"circuit.json"))
+    c=from_dict(read_json(root/"circuit.json"),loader(root/"circuit.assets"))
     with zipfile.ZipFile(root/"arrays.npz") as z:
         names=z.namelist()
         if len(names)!=len(set(names)) or set(names)-{"statevector.npy","density.npy","probabilities.npy"} or sum(x.file_size for x in z.infolist())>512*1024**2:

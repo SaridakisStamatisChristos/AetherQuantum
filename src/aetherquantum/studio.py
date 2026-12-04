@@ -6,7 +6,7 @@ import numpy as np
 from PySide6 import QtCore, QtGui, QtWidgets as W
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
 from matplotlib.figure import Figure
-from .model import Circuit, Operation, Parameter, uid, validate_circuit
+from .model import Circuit, Operation, Parameter, uid, validate_circuit, default_value
 from .project import Project, save_project, load_project, simulation_hash
 from .admission import RunSpec
 from .gates import REGISTRY
@@ -192,7 +192,7 @@ class Studio(W.QMainWindow):
         try:
             e=load_experiment(self.catalog.currentText());self.install_project(Project((e.circuit,),e.title));self.path=None;self.dirty=True
             self.mode.setCurrentText(e.spec.mode);self.theory.setText(e.theory)
-            self.bindings.setText(",".join(f"{k}={v}" for k,v in e.circuit.parameters))
+            self.bindings.setText(",".join(f"{k}={default_value(v)}" for k,v in e.circuit.parameters))
             self.run()
         except (QuantumError,ValueError) as e:self.error(e)
     def import_qasm(self):

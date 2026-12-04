@@ -10,6 +10,7 @@ from .errors import ValidationError, NumericalError, Cancelled, UnsupportedOpera
 from .gates import unitary, local_apply, kraus, X
 from .model import resolve, integer
 from .project import simulation_hash, canonical
+from .initial_states import ArrayState, pure_array
 
 def check_cancel(cancel):
     if cancel is not None and (cancel.is_set() if hasattr(cancel,"is_set") else cancel()):
@@ -20,7 +21,7 @@ def initial(c):
         a=np.zeros(1<<c.qubits,dtype=np.complex128)
         a[c.initial_state]=1
     else:
-        a=np.array(c.initial_state,dtype=np.complex128)
+        a=pure_array(c.initial_state,c.qubits)
     return a*np.exp(1j*c.global_phase_rad)
 
 def readonly(a):
@@ -194,7 +195,9 @@ def simulate(c,s=None,*,cancel=None,progress=None):
         counts=dict(sorted(out.items()))
         semantics="conditional_last_shot"
     elif mode=="density":
-        psi=initial(c); rho=np.outer(psi,psi.conj())
+        if isinstance(c.initial_state,ArrayState) and c.initial_state.kind=="density":rho=c.initial_state.array().copy()
+        else:
+            psi=initial(c);rho=np.outer(psi,psi.conj())
         for i,op in enumerate(ops):
             check_cancel(cancel)
             if op.kind=="gate": rho=density_local(rho,unitary(op.gate,resolve(c,op,s.bindings),op.matrix),op.qubits,c.qubits)

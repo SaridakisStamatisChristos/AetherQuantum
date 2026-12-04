@@ -1,6 +1,9 @@
 from dataclasses import dataclass, field
 from .model import validate_circuit, integer, resolve
 from .errors import ValidationError, ResourceLimit, UnsupportedOperation
+from .initial_states import ArrayState
+from .gates import kraus
+from .model import default_value
 
 @dataclass(frozen=True)
 class RunSpec:
@@ -35,7 +38,9 @@ def estimate(c,s):
     ops=c.operations[:s.boundary]
     for key in s.bindings:
         if key not in dict(c.parameters): raise ValidationError("unknown binding")
-    for op in ops: resolve(c,op,s.bindings)
+    for op in ops:
+        p=resolve(c,op,s.bindings)
+        if op.kind=="channel":kraus(op.gate,p[0])
     seen_measure=False; dynamic=False; noisy=False; mid=False
     for op in ops:
         if op.kind=="measure": seen_measure=True
@@ -53,6 +58,7 @@ def estimate(c,s):
     if mode in ("trajectory","terminal_shots") and not seen_measure and not s.implicit_all:
         raise ValidationError("shots require explicit readout or implicit_all")
     if mode=="trajectory" and s.shots>10000: raise ResourceLimit("trajectory shot cap")
+    if isinstance(c.initial_state,ArrayState) and c.initial_state.kind=="density" and mode!="density":raise UnsupportedOperation("mixed initial state requires density")
     if mode=="density" and c.qubits>10: raise ResourceLimit("density qubit cap 10")
     d=1<<c.qubits
     raw=16*(d*d if mode=="density" else d)
