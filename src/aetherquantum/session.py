@@ -75,7 +75,16 @@ class WorkerSession:
         return self.generation
     def _start(self):
         if not self.pending: return
-        generation,c,s,b,job=self.pending; self.pending=None
+        generation,c,s,b,job,limit,mode=self.pending; self.pending=None
+        key=None;checkpoint=None
+        if job[0]=="snapshot" and s.boundary is None:
+            key=identity(c,s,job[1] if len(job)>1 else None)
+            exact=self.cache.nearest(key,b,exact=True)
+            if exact:
+                self.cache_hits+=1;self.ready=("success","snapshot",decode_result(exact[1]));return
+            if s.backend=="reference_cpu" and mode!="trajectory":
+                checkpoint=self.cache.nearest(key,b)
+                if checkpoint:self.cache_hits+=1
         reader,writer=self.ctx.Pipe(duplex=False); token=self.ctx.Event()
         proc=self.ctx.Process(target=worker,args=(writer,token,c,s,b,job,checkpoint),daemon=True)
         try: proc.start()

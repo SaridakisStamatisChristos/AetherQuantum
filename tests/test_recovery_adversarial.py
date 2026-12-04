@@ -28,7 +28,7 @@ def test_manifest_tamper(tmp_path):
 
 def test_multiregister_roundtrip():
     for i in range(30):
-        src=f'OPENQASM 2.0; include "qelib1.inc"; qreg a[1]; qreg b[2]; creg x[1]; creg y[2]; h b[1]; cx b[1],a[0]; u3({i/11},0.2,-0.5) b[0]; measure b[1] -> x[0]; measure a[0] -> y[1];'
+        src=f'OPENQASM 2.0; include "qelib1.inc"; qreg a[1]; qreg b[2]; creg ca[1]; creg cb[2]; h b[1]; cx b[1],a[0]; u3({i/11},0.2,-0.5) b[0]; measure b[1] -> ca[0]; measure a[0] -> cb[1];'
         report=compile_qasm2(src);c=report.circuit
         assert report.registers[1]==("qreg","b",(1,2))
         q=compile_qasm2(export_qasm2(c)).circuit
