@@ -205,7 +205,7 @@ class Studio(W.QMainWindow):
     def confirm_discard(self):
         return not self.dirty or W.QMessageBox.question(self,"Unsaved project","Discard unsaved edits?",W.QMessageBox.StandardButton.Yes|W.QMessageBox.StandardButton.No)==W.QMessageBox.StandardButton.Yes
     def install_project(self,p):
-        self.recovery_timer.stop();self.project=p;self.circuit=p.circuits[0];self.bindings.setText("");self.branch.setText("");self.implicit.setChecked(False);self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh()
+        self.recovery_timer.stop();self.autosave();self.project=p;self.circuit=p.circuits[0];self.bindings.setText("");self.branch.setText("");self.implicit.setChecked(False);self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh()
     def new(self):
         if self.confirm_discard():self.install_project(Project((Circuit.empty(2,2),)));self.path=None
     def open(self):

@@ -10,6 +10,7 @@ from .reference import simulate
 from .experiments import list_experiments,load_experiment,sweep
 from .qasm2 import compile_qasm2,export_qasm2
 from .export import write_run,load_run,export_result
+from .exchange import export_exchange,load_exchange
 
 MODES=("statevector","terminal_shots","trajectory","density")
 def capabilities():
@@ -92,6 +93,9 @@ def parser():
     qi=q.add_parser("import");qi.add_argument("source");qi.add_argument("--out",required=True)
     qe=q.add_parser("export");project_args(qe);qe.add_argument("--out",required=True)
     ex=subs.add_parser("export");ex.add_argument("manifest");ex.add_argument("--format",required=True,choices=("svg","png","csv","json","npz"));ex.add_argument("--out",required=True)
+    exchange=subs.add_parser("exchange").add_subparsers(dest="action",required=True)
+    ee=exchange.add_parser("export");ee.add_argument("manifest");ee.add_argument("--kind",choices=("statevector","density","counts"),required=True);ee.add_argument("--out",required=True)
+    ev=exchange.add_parser("validate");ev.add_argument("manifest")
     an=subs.add_parser("animate");project_args(an);add_run(an);an.add_argument("--fps",type=int,default=30);an.add_argument("--duration",type=float,default=6.);an.add_argument("--out",required=True)
     return p
 
@@ -148,6 +152,11 @@ def main(argv=None):
                 save_figure(c,r,p)
             else:export_result(r,p,a.format)
             print_json({"output":str(p)})
+        elif a.command=="exchange":
+            if a.action=="export":
+                _,r=load_run(a.manifest);print_json({"manifest":str(export_exchange(r,require_new(a.out),a.kind))})
+            else:
+                _,d=load_exchange(a.manifest);print_json({"valid":True,"kind":d["kind"],"artifact_id":d["artifact_id"]})
         elif a.command=="animate":
             from .render import animate
             c=choose_project(a.project,a.circuit);p=require_new(a.out)
