@@ -175,6 +175,21 @@ class RunResult:
         integer(basis,0,len(self.probabilities)-1,"basis")
         return float(self.probabilities[basis])
 
+    def classical_probability(self,bits):
+        """Exact terminal readout, distinct from quantum basis probabilities."""
+        if self.probabilities is None or not self.manifest.get("measurement_map"):
+            raise UnsupportedOperation("exact classical readout unavailable")
+        if not isinstance(bits,str) or len(bits)!=self.classical_width or set(bits)-{"0","1"}:
+            raise ValidationError("invalid classical bit string")
+        target=int(bits,2)
+        mapping=dict((b,q) for q,b in self.manifest["measurement_map"])
+        written=sum(1<<b for b in mapping)
+        if target & ~written: return 0.0
+        mask=np.ones(len(self.probabilities),dtype=bool)
+        indices=np.arange(len(mask),dtype=np.int64)
+        for b,q in mapping.items(): mask &= ((indices>>q)&1)==((target>>b)&1)
+        return float(self.probabilities[mask].sum())
+
 def simulate(c,s=None,*,cancel=None,progress=None):
     s=s or RunSpec()
     started=perf_counter(); est=estimate(c,s); mode=est.effective_mode

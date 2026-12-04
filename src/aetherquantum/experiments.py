@@ -71,17 +71,55 @@ def sweep(c,parameter,values,spec,observables,*,cancel=None,progress=None):
     values=tuple(number(float(x),"sweep value") for x in values)
     obs=tuple((o,parse_observable(o)) for o in observables)
     if not obs or len(obs)>64: raise ValidationError("1..64 observables required")
-    work=estimate(c,spec).work*len(values)
+    for _,pauli in obs:
+        for q in pauli: integer(q,0,c.qubits-1,"observable qubit")
+    sampled=spec.mode=="terminal_shots"
+    jobs=[]
+    if sampled:
+        if spec.backend!="reference_cpu": raise ValidationError("sampled sweep requires reference_cpu")
+        ops=c.operations[:spec.boundary]; seen=False
+        for op in ops:
+            if op.kind=="measure": seen=True
+            elif op.kind!="barrier" and (seen or op.kind!="gate" or op.condition is not None):
+                raise ValidationError("sampled Pauli sweep requires unitary preparation and optional terminal readout")
+        base=replace(c,operations=tuple(op for op in ops if op.kind!="measure"),classical_bits=max(c.classical_bits,c.qubits))
+        for name,pauli in obs:
+            measured=tuple(q for q,p in sorted(pauli.items()) if p.upper()!="I")
+            prep=base
+            for q in measured:
+                p=pauli[q].upper()
+                if p=="Y": prep=prep.gate("sdg",[q])
+                if p in ("X","Y"): prep=prep.h(q)
+            if measured: prep=prep.measure(measured,tuple(range(len(measured))))
+            else: prep=prep.measure([0],[0])
+            jobs.append((name,measured,prep))
+        run_spec=replace(spec,boundary=None,implicit_all=False)
+        work=sum(estimate(prep,run_spec).work for _,_,prep in jobs)*len(values)
+    else:
+        run_spec=spec
+        work=estimate(c,spec).work*len(values)
     if work>spec.work_budget: raise ResourceLimit("sweep aggregate work exceeds budget")
     rows=[]
     for i,x in enumerate(values):
         check_cancel(cancel)
-        seed=int(np.random.SeedSequence(spec.seed,spawn_key=(i,)).generate_state(1,dtype=np.uint64)[0])
-        r=simulate(c,replace(spec,bindings={**spec.bindings,parameter:x},seed=seed),cancel=cancel)
-        state=r.statevector if r.statevector is not None else r.density
-        for name,pauli in obs:
-            rows.append({"index":i,"parameter":parameter,"value":x,"observable":name,
-                         "estimate":analyze.expectation(state,pauli),"shots":0,"ci_low":None,"ci_high":None,
-                         "semantics":"exact_model","run_hash":r.manifest["scientific_hash"]})
+        binding={**spec.bindings,parameter:x}
+        if sampled:
+            for j,(name,measured,prep) in enumerate(jobs):
+                seed=int(np.random.SeedSequence(spec.seed,spawn_key=(i,j)).generate_state(1,dtype=np.uint64)[0])
+                r=simulate(prep,replace(run_spec,bindings=binding,seed=seed),cancel=cancel)
+                mask=(1<<len(measured))-1
+                plus=sum(n for bits,n in r.counts.items() if ((int(bits,2)&mask).bit_count()%2)==0)
+                lo,hi=wilson(plus,spec.shots)
+                rows.append({"index":i,"parameter":parameter,"value":x,"observable":name,
+                             "estimate":2*plus/spec.shots-1,"shots":spec.shots,"ci_low":2*lo-1,"ci_high":2*hi-1,
+                             "semantics":"sampled_pauli_expectation","run_hash":r.manifest["scientific_hash"]})
+        else:
+            seed=int(np.random.SeedSequence(spec.seed,spawn_key=(i,)).generate_state(1,dtype=np.uint64)[0])
+            r=simulate(c,replace(run_spec,bindings=binding,seed=seed),cancel=cancel)
+            state=r.statevector if r.statevector is not None else r.density
+            for name,pauli in obs:
+                rows.append({"index":i,"parameter":parameter,"value":x,"observable":name,
+                             "estimate":analyze.expectation(state,pauli),"shots":0,"ci_low":None,"ci_high":None,
+                             "semantics":"exact_model","run_hash":r.manifest["scientific_hash"]})
         if progress: progress(i+1,len(values))
     return {"schema_version":1,"rows":rows,"scientific_hash":hashlib.sha256(canonical(rows)).hexdigest()}

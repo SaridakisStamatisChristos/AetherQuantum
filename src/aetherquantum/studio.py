@@ -50,7 +50,8 @@ class Studio(W.QMainWindow):
         self.backend=self._combo(["reference_cpu","qiskit_cpu"],"Backend")
         self.seed=self._line("42","Root random seed");self.seed.setMaximumWidth(105)
         self.shots=self._spin(1,1000000,1024,"Shot count")
-        for w in (self.mode,self.backend,self.seed,self.shots):tb.addWidget(w)
+        self.implicit=W.QCheckBox("Implicit all");self.implicit.setAccessibleName("Explicit opt-in to measure all qubits")
+        for w in (self.mode,self.backend,self.seed,self.shots,self.implicit):tb.addWidget(w)
         splitter=W.QSplitter();main.addWidget(splitter,1)
         sidebar=W.QWidget();left=W.QVBoxLayout(sidebar);splitter.addWidget(sidebar)
         left.addWidget(W.QLabel("EXPERIMENT LIBRARY"))
@@ -102,9 +103,9 @@ class Studio(W.QMainWindow):
         self.sweep_data=None
         splitter.setSizes([390,890])
         for shortcut,fn in [("Ctrl+N",self.new),("Ctrl+O",self.open),("Ctrl+S",self.save),("Ctrl+Z",self.undo_edit),("Ctrl+Y",self.redo_edit),("Delete",lambda:self.edit("delete")),("F5",self.run)]:
-            QtGui.QShortcut(QtGui.QKeySequence(shortcut),self,activated=fn)
+            sc=QtGui.QShortcut(QtGui.QKeySequence(shortcut),self);sc.activated.connect(fn)
         for w in (self.mode,self.backend):w.currentIndexChanged.connect(self.invalidate_result)
-        self.seed.editingFinished.connect(self.invalidate_result);self.shots.valueChanged.connect(self.invalidate_result);self.bindings.editingFinished.connect(self.invalidate_result)
+        self.implicit.toggled.connect(self.invalidate_result);self.seed.editingFinished.connect(self.invalidate_result);self.shots.valueChanged.connect(self.invalidate_result);self.bindings.editingFinished.connect(self.invalidate_result)
 
     def error(self,e):
         self.statusBar().showMessage(str(e));W.QMessageBox.warning(self,"AetherQuantum",str(e))
@@ -167,7 +168,7 @@ class Studio(W.QMainWindow):
     def confirm_discard(self):
         return not self.dirty or W.QMessageBox.question(self,"Unsaved project","Discard unsaved edits?",W.QMessageBox.StandardButton.Yes|W.QMessageBox.StandardButton.No)==W.QMessageBox.StandardButton.Yes
     def install_project(self,p):
-        self.project=p;self.circuit=p.circuits[0];self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh()
+        self.project=p;self.circuit=p.circuits[0];self.bindings.setText("");self.implicit.setChecked(False);self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh()
     def new(self):
         if self.confirm_discard():self.install_project(Project((Circuit.empty(2,2),)));self.path=None
     def open(self):
@@ -214,7 +215,7 @@ class Studio(W.QMainWindow):
         bindings={}
         for part in self.bindings.text().split(","):
             if part.strip():k,v=part.split("=");bindings[k.strip()]=float(v)
-        return RunSpec(mode=self.mode.currentText(),backend=self.backend.currentText(),seed=int(self.seed.text()),shots=self.shots.value(),bindings=bindings,memory_budget=128*1024**2,implicit_all=not any(o.kind=="measure" for o in self.circuit.operations) and self.mode.currentText() in ("terminal_shots","trajectory"))
+        return RunSpec(mode=self.mode.currentText(),backend=self.backend.currentText(),seed=int(self.seed.text()),shots=self.shots.value(),bindings=bindings,memory_budget=128*1024**2,implicit_all=self.implicit.isChecked())
     def preview(self,b):
         try:
             self.request_boundary=b;self.session.submit(self.circuit,self.spec(),b);self.result=None
@@ -258,7 +259,9 @@ class Studio(W.QMainWindow):
     def draw_sweep(self):
         rows=self.sweep_data["rows"];f=Figure(figsize=(10,6));ax=f.add_subplot()
         ax.plot([x["value"] for x in rows],[x["estimate"] for x in rows],marker=".")
-        ax.set(xlabel=rows[0]["parameter"],ylabel=rows[0]["observable"],title="Exact parameter sweep");ax.grid(True);self.mount_figure(f)
+        sampled=rows[0]["shots"]>0
+        if sampled:ax.fill_between([x["value"] for x in rows],[x["ci_low"] for x in rows],[x["ci_high"] for x in rows],alpha=.2,label="95% Wilson interval")
+        ax.set(xlabel=rows[0]["parameter"],ylabel=rows[0]["observable"],title="Sampled parameter sweep" if sampled else "Exact parameter sweep");ax.grid(True);self.mount_figure(f)
         self.statusBar().showMessage(f"Completed {len(rows)} sweep observations")
     def export(self):
         p,_=W.QFileDialog.getSaveFileName(self,"Export scientific output","","PNG (*.png);;SVG (*.svg);;MP4 (*.mp4);;Run manifest directory (*.aqrun)")
