@@ -18,7 +18,8 @@ $extra = if ($Headless) { "" } else { "[studio,video]" }
 if ($Offline) {
     if (-not $Wheelhouse) { throw "Provide -Wheelhouse" }
     & $vp scripts/verify_wheelhouse.py $Wheelhouse; Check-Exit
-    & $vp -m pip install --no-index --find-links $Wheelhouse "aetherquantum$extra"; Check-Exit
+    & $vp scripts/check_wheelhouse_profile.py $Wheelhouse ([int][bool]$Headless); Check-Exit
+    & $vp -m pip install --no-index --find-links $Wheelhouse --require-hashes -r (Join-Path $Wheelhouse "requirements.lock"); Check-Exit
 } else { & $vp -m pip install ".$extra"; Check-Exit }
 & $vp -m pip check; Check-Exit
 & $vp -m aetherquantum doctor --json; Check-Exit

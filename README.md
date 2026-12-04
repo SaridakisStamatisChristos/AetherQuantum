@@ -89,3 +89,9 @@ When running directly from the source checkout, use the venv interpreter with `-
 ## Roadmap and engineering evidence
 
 The complete [master handoff](docs/AetherQuantum-Master-Implementation-Handoff.md) preserves A1–F5 and G1–L5. The advanced scope covers dynamic control, Hamiltonian evolution, variational algorithms, stabilizer/QEC, tensors, and acceleration. See [requirements](evidence/requirements.json), [decisions](evidence/decisions.md) and [third-party notices](THIRD_PARTY_NOTICES.md). No merge or release until owner authorization.
+
+### Ubuntu desktop prerequisites and locked offline profiles
+
+On Ubuntu install the CPU desktop runtime libraries (including `libegl1`, `libgl1`, `libxcb-cursor0`, `libxkbcommon-x11-0`, `libdbus-1-3`, `libfontconfig1`) using the system package manager. These runtime libraries do not require a GPU. Install FFmpeg separately for video.
+
+Prepare an offline bundle on the target OS and Python minor version with `python scripts/prepare_wheelhouse.py wheelhouse --profile studio` (or `--profile headless`). The installer verifies wheel hashes and platform/profile, and pip enforces the generated `requirements.lock` using `--no-index --require-hashes`. The bundle is machine-specific, not a universal lockfile. Verification dependencies are optional in a `verify` bundle. Distribution remains subject to the project license and third-party notice review.

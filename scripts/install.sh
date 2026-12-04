@@ -23,7 +23,8 @@ extra="[studio,video]"; [[ "$headless" == 1 ]] && extra=""
 if [[ "$offline" == 1 ]]; then
   [[ -n "$wheelhouse" ]] || { echo "Provide --wheelhouse" >&2; exit 2; }
   "$vp" scripts/verify_wheelhouse.py "$wheelhouse"
-  "$vp" -m pip install --no-index --find-links "$wheelhouse" "aetherquantum$extra"
+  "$vp" scripts/check_wheelhouse_profile.py "$wheelhouse" "$headless"
+  "$vp" -m pip install --no-index --find-links "$wheelhouse" --require-hashes -r "$wheelhouse/requirements.lock"
 else
   "$vp" -m pip install ".$extra"
 fi
