@@ -192,11 +192,20 @@ class RunResult:
         return float(self.probabilities[mask].sum())
 
 def simulate(c,s=None,*,cancel=None,progress=None):
+    return _simulate(c,s,cancel=cancel,progress=progress)
+
+def _simulate(c,s=None,*,cancel=None,progress=None,checkpoint=None):
     s=s or RunSpec()
     s=replace(s,bindings=dict(s.bindings))
     started=perf_counter(); est=estimate(c,s); mode=est.effective_mode
     ops=c.operations[:s.boundary]; check_cancel(cancel)
     a=None; rho=None; p=None; counts={}; trace=(); reg=None
+    start=0
+    if checkpoint is not None:
+        start,previous=checkpoint
+        if s.backend!='reference_cpu' or mode not in ('statevector','terminal_shots','density') or not 0<=start<=len(ops):raise ValidationError('invalid internal checkpoint')
+        if mode=='density':rho=previous['density'].copy()
+        else:a=previous['statevector'].copy()
     mapping=terminal_mapping(ops); width=c.classical_bits
     if not mapping and s.implicit_all: mapping=[(q,q) for q in range(c.qubits)]; width=c.qubits
     if mode=="trajectory":
@@ -212,10 +221,11 @@ def simulate(c,s=None,*,cancel=None,progress=None):
         counts=dict(sorted(out.items()))
         semantics="conditional_last_shot"
     elif mode=="density":
-        if isinstance(c.initial_state,ArrayState) and c.initial_state.kind=="density":rho=c.initial_state.array().copy()
-        else:
-            psi=initial(c);rho=np.outer(psi,psi.conj())
-        for i,op in enumerate(ops):
+        if rho is None:
+            if isinstance(c.initial_state,ArrayState) and c.initial_state.kind=="density":rho=c.initial_state.array().copy()
+            else:
+                psi=initial(c);rho=np.outer(psi,psi.conj())
+        for i,op in enumerate(ops[start:],start):
             check_cancel(cancel)
             if op.kind=="gate": rho=density_local(rho,unitary(op.gate,resolve(c,op,s.bindings),op.matrix),op.qubits,c.qubits)
             elif op.kind in ("reset","channel"):
@@ -229,8 +239,8 @@ def simulate(c,s=None,*,cancel=None,progress=None):
     else:
         if s.backend=="qiskit_cpu": a=qiskit_state(c,ops,s)
         else:
-            a=initial(c)
-            for i,op in enumerate(ops):
+            if a is None:a=initial(c)
+            for i,op in enumerate(ops[start:],start):
                 check_cancel(cancel)
                 if op.kind=="gate": a=local_apply(a,unitary(op.gate,resolve(c,op,s.bindings),op.matrix),op.qubits,c.qubits)
                 if progress: progress(i+1,len(ops))
