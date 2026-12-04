@@ -1,0 +1,37 @@
+"""Exercise actual installed public paths; no network calls."""
+import argparse,json,subprocess,sys,tempfile
+from pathlib import Path
+import numpy as np
+from aetherquantum import Circuit,RunSpec,simulate,Project,save_project,load_project
+from aetherquantum.project import simulation_hash
+
+p=argparse.ArgumentParser()
+p.add_argument("--video",action="store_true")
+p.add_argument("--gui",action="store_true")
+a=p.parse_args()
+with tempfile.TemporaryDirectory() as d:
+    root=Path(d); c=Circuit.empty(2,2).h(0).cx(0,1).measure([0,1],[0,1])
+    path=root/"Bell example.aqproj";save_project(Project((c,)),path)
+    assert simulation_hash(load_project(path).circuits[0])==simulation_hash(c)
+    assert abs(simulate(c).probability("11")-.5)<1e-10
+    assert simulate(c,RunSpec(mode="terminal_shots",shots=128)).manifest["shots"]==128
+    np.testing.assert_allclose(simulate(Circuit.empty(1).x(0).channel("amplitude_damping",0,.3),RunSpec(mode="density")).density,np.diag([.3,.7]),atol=1e-10)
+    def cli(*args):
+        return json.loads(subprocess.check_output([sys.executable,"-m","aetherquantum",*map(str,args)],text=True))
+    cli("doctor","--json");cli("validate",path,"--json")
+    cli("estimate",path,"--mode","statevector","--json")
+    cli("run",path,"--mode","terminal_shots","--shots",128,"--out",root/"run")
+    cli("qasm","export",path,"--out",root/"bell.qasm")
+    cli("qasm","import",root/"bell.qasm","--out",root/"imported.aqproj")
+    if a.video:
+        cli("export",root/"run"/"manifest.json","--format","svg","--out",root/"bell.svg")
+        cli("export",root/"run"/"manifest.json","--format","png","--out",root/"bell.png")
+        cli("animate",path,"--mode","terminal_shots","--shots",128,"--out",root/"bell.mp4","--fps",30,"--duration",6)
+        manifest=json.loads((root/"bell.frames.json").read_text())
+        assert len(manifest["frames"])==180
+    if a.gui:
+        from PySide6 import QtWidgets
+        from aetherquantum.studio import Studio
+        app=QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        w=Studio(Project((c,)));w.show();app.processEvents();w.result=simulate(c);w.draw();w.canvas.draw();app.processEvents();w.close()
+print("AetherQuantum smoke passed")

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "project_id": "315a0dc4-1c73-4e51-8dd1-2db0eed1ac10",
+  "title": "Bell laboratory",
+  "circuits": [
+    {
+      "id": "f75b2e06-25b5-48a6-8884-2bc032880fea",
+      "name": "Bell pair",
+      "qubits": 2,
+      "classical_bits": 2,
+      "global_phase_rad": 0,
+      "initial_state": {
+        "kind": "basis",
+        "index": 0
+      },
+      "parameters": {},
+      "operations": [
+        {
+          "id": "b8864e31-3afa-4ab1-90c3-66e35b248fb0",
+          "kind": "gate",
+          "gate": "h",
+          "qubits": [
+            0
+          ],
+          "params": []
+        },
+        {
+          "id": "708a0b9a-3cae-4e16-9dc8-6206cf8dbaff",
+          "kind": "gate",
+          "gate": "cx",
+          "qubits": [
+            0,
+            1
+          ],
+          "params": []
+        },
+        {
+          "id": "df0be546-ae42-4fc7-a6ad-c77ea6e76783",
+          "kind": "measure",
+          "qubits": [
+            0,
+            1
+          ],
+          "cbits": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "circuit_id": "f75b2e06-25b5-48a6-8884-2bc032880fea",
+      "mode": "terminal_shots",
+      "backend": "reference_cpu",
+      "shots": 1024,
+      "seed": 42,
+      "bindings": {},
+      "precision": "complex128"
+    }
+  ],
+  "view": {}
+}

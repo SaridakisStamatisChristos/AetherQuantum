@@ -73,7 +73,7 @@ class Studio(W.QMainWindow):
         edit=W.QHBoxLayout();left.addLayout(edit)
         self._button("Insert",lambda:self.edit("insert"),edit);self._button("Replace",lambda:self.edit("replace"),edit)
         edit2=W.QHBoxLayout();left.addLayout(edit2)
-        for label,kind in [("Delete","delete"),("Copy","copy"),("↑","up"),("↓","down")]:self._button(label,lambda k=kind:self.edit(k),edit2)
+        for label,kind in [("Delete","delete"),("Copy","copy"),("↑","up"),("↓","down")]:self._button(label,lambda _checked=False,k=kind:self.edit(k),edit2)
         self.table=W.QTableWidget(0,5);self.table.setHorizontalHeaderLabels(["#","Operation","Qubits","Parameters","Classical"])
         self.table.setSelectionBehavior(W.QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setEditTriggers(W.QAbstractItemView.EditTrigger.NoEditTriggers)
