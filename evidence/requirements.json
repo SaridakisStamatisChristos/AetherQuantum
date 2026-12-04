@@ -21,11 +21,25 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Direct pins and actual wheelhouse lock generation; full transitive inventory and matrix require inspection."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Actual clean headless/verify scripts, notice evidence, network guard. d49 all lanes completed clean installs; physical Windows disconnected run open.",
+    "acceptance_evidence_paths": [
+      "tests/test_cli.py::test_headless_import",
+      "scripts/release_qualification.py"
+    ]
   },
   {
     "id": "A2",
@@ -49,11 +63,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Schema/asset roundtrip and fault tests; migration and full malformed fixture corpus incomplete."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Roundtrips, asset corruption and atomic rollback covered. Additional schema-migration/version and oversized-document adversaries limited.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_twenty_project_roundtrips",
+      "tests/test_project_assets.py",
+      "tests/test_recovery_adversarial.py"
+    ]
   },
   {
     "id": "A3",
@@ -77,11 +106,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Matrix registry and inverse; ordered oracle tests; controlled-phase adversarial coverage not exhaustive."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Gate placement and phase/adjoint checks, custom local matrices; controlled arbitrary phase gate outside current registry.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_all_placements",
+      "tests/test_assurance.py::test_inverse_and_norm_1000_gates",
+      "tests/test_final_assurance.py::test_asymmetric_custom_matrix_adapter_and_inverse"
+    ]
   },
   {
     "id": "A4",
@@ -105,11 +149,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Preflight caps and allocation spy; measured peak-buffer qualification remains open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Raw sizes and denial tested; physical peak-memory calibration and telemetry failure injection remain.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_admission_before_engine_allocation",
+      "tests/test_reference.py::test_adversarial_and_storage",
+      "scripts/reference_benchmark.py"
+    ]
   },
   {
     "id": "A5",
@@ -133,11 +192,25 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Seeded independent enumeration and evidence ledger; full mutation qualification open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Independent placement oracle, random seeds and inverse; no formal proof or complete mutation coverage claim.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_200_random_circuits",
+      "tests/test_mutation_contracts.py::test_bit_order_mutant_is_detectable"
+    ]
   },
   {
     "id": "B1",
@@ -161,11 +234,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Exact complex128 statevector and randomized oracle; full allocation instrumentation still open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "200 circuits, 1000 gates, explicit full-operator allocation spy; native allocator high-water not proven.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_200_random_circuits",
+      "tests/test_assurance.py::test_inverse_and_norm_1000_gates",
+      "tests/test_final_assurance.py::test_no_explicit_dense_operator_allocation"
+    ]
   },
   {
     "id": "B2",
@@ -189,11 +277,25 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Local Qiskit/Cirq cross-checks; custom differential adversaries not exhaustive."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 cross-backend circuits plus 12 asymmetric custom tests; Aer optional and not advertised.",
+    "acceptance_evidence_paths": [
+      "tests/test_adapters.py::test_qiskit_and_cirq_independent_order",
+      "tests/test_final_assurance.py::test_asymmetric_custom_matrix_adapter_and_inverse"
+    ]
   },
   {
     "id": "B3",
@@ -217,11 +319,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Seeded terminal sampling, exact readout and ordered marginal; full statistical adversarial corpus open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bell 8192 shots and exact terminal mapping, seeded counts and marginal order.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_bell_sampling_and_analysis",
+      "tests/test_closure.py::test_classical_readout_order_and_last_write",
+      "tests/test_final_assurance.py::test_ordered_marginal_topk_and_readout"
+    ]
   },
   {
     "id": "B4",
@@ -245,11 +362,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Measurement/reset/conditions and teleportation; full branch/reset adversarial coverage open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Conditional/overwrite/reset, all four branches, cancellation and seeded replay; more cancellation stress possible.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_measure_reset_and_overwrite",
+      "tests/test_algorithms.py::test_all_teleportation_branches",
+      "tests/test_closure.py::test_branch_replay"
+    ]
   },
   {
     "id": "B5",
@@ -273,11 +405,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Worker and branch replay; bounded checkpoint acceleration and quantified responsiveness not closed. Closure: Bounded checkpoint cache and suffix resume, trajectory exact hits/replay, worker regression tests. New revision verification pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bounded cache, suffix equality, asynchronous IPC and generation-fenced progress. Selected trajectories replay from origin on cache miss.",
+    "acceptance_evidence_paths": [
+      "tests/test_checkpoints.py",
+      "tests/test_closure.py::test_spawn_and_stale_generation",
+      "src/aetherquantum/session.py"
+    ]
   },
   {
     "id": "C1",
@@ -301,11 +448,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Density engine and 100 ideal comparisons; exhaustive validation pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 pure/mixed comparisons and reset fixture; density sampling optional, not implemented.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_density_and_channel_oracle",
+      "tests/test_adapters.py",
+      "tests/test_project_assets.py"
+    ]
   },
   {
     "id": "C2",
@@ -329,11 +491,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Standard channels and 50 random noisy comparisons; endpoint and noncommutation corpus incomplete. Closure: Channel endpoint and noncommutation adversaries. New revision verification pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Named channels and 50 full-matrix noise comparisons; custom Kraus optional, not implemented.",
+    "acceptance_evidence_paths": [
+      "tests/test_recovery_adversarial.py::test_noise_endpoints_and_noncommutation",
+      "tests/test_reference.py::test_channels",
+      "tests/test_assurance.py::test_density_and_channel_oracle"
+    ]
   },
   {
     "id": "C3",
@@ -357,11 +534,25 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Ordered reductions, Bloch, entropy and 100 independent reduction cases; full edge corpus open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 ordered reductions and pure/mixed applicability; additional degenerate spectrum cases possible.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_ordered_reduction_independent_enumeration",
+      "tests/test_reference.py::test_mixed_entropy_not_entanglement"
+    ]
   },
   {
     "id": "C4",
@@ -385,11 +576,25 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Pauli expectation, variance, fidelity and trace distance; randomized independent observable tests incomplete. Closure: 100 independent random Pauli matrix comparisons. New revision verification pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 independent Pauli comparisons and analytic Bell observables.",
+    "acceptance_evidence_paths": [
+      "tests/test_recovery_adversarial.py::test_random_pauli_oracle",
+      "tests/test_reference.py::test_bell_sampling_and_analysis"
+    ]
   },
   {
     "id": "C5",
@@ -413,11 +618,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Cross-backend validation and top-k, state semantics; all scientific model metadata not closed."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Independent backend cross-checks, top-k residual and invalid-input boundaries; renderer has limited phase-display features.",
+    "acceptance_evidence_paths": [
+      "tests/test_adapters.py",
+      "tests/test_final_assurance.py::test_invalid_topk_distribution",
+      "tests/test_reference.py::test_mixed_entropy_not_entanglement"
+    ]
   },
   {
     "id": "D1",
@@ -441,11 +661,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Editable experiments with analytic fixtures; all CLI workflows not yet qualified."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Analytic experiments, CHSH, superdense, sweeps and CLI catalog; per-template saved CLI coverage not exhaustive.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_oracles_and_dense",
+      "tests/test_algorithms.py::test_catalog_and_sweep",
+      "scripts/smoke.py"
+    ]
   },
   {
     "id": "D2",
@@ -469,11 +704,25 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "DFT and inverse, phase estimation fixtures; exact gate acceptance requires final matrix."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "All basis inputs n=1..5, 50 random inverse reconstructions and phase fixtures.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_qft_dft_all_basis",
+      "tests/test_algorithms.py::test_phase_estimation"
+    ]
   },
   {
     "id": "D3",
@@ -497,11 +746,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Grover, DJ and BV circuits with analytic fixtures; full edge corpus remains open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Single/multiple marks, BV masks and DJ analytic cases.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_grover_analytic",
+      "tests/test_algorithms.py::test_oracles_and_dense",
+      "tests/test_final_assurance.py::test_multi_marked_grover"
+    ]
   },
   {
     "id": "D4",
@@ -525,11 +789,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "All four teleportation branches on 12 states and selected branches; negative mutation and noise sweep coverage open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "12 inputs times four branches and missing-correction falsifier; broader channel sweep fixtures remain.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_all_teleportation_branches",
+      "tests/test_mutation_contracts.py::test_missing_correction_mutant",
+      "tests/test_reference.py::test_channels"
+    ]
   },
   {
     "id": "D5",
@@ -553,11 +832,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "16 templates, exact and sampled sweeps; full export and failure adversaries open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "16 templates, exact/sample sweeps, indexed seeds and full CSV/NPZ/JSON roundtrip; atomic sweep-output publication still limited.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_catalog_and_sweep",
+      "tests/test_closure.py::test_sampled_sweep_real_pauli_measurements",
+      "tests/test_final_assurance.py::test_full_sweep_exports_and_ambiguous_cli"
+    ]
   },
   {
     "id": "E1",
@@ -581,11 +875,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Qt ordered editor and undo/redo; native desktop interaction and 8-wire/1000-gate acceptance open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Multi-circuit editing and linked unexecuted circuit view; full keyboard-only insertion and native manual layout acceptance remain.",
+    "acceptance_evidence_paths": [
+      "tests/test_studio.py::test_editor_bell_undo_redo_and_real_figure",
+      "tests/test_studio.py::test_multi_circuit_and_linked_scene",
+      "scripts/native_qualification.py"
+    ]
   },
   {
     "id": "E2",
@@ -609,11 +918,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Live scientific plots and linked snapshots; scene geometry and numeric renderer parity not fully verified."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bell boundary chart numeric bar heights; screenshot/manual density panel review remains.",
+    "acceptance_evidence_paths": [
+      "tests/test_studio.py::test_multi_circuit_and_linked_scene",
+      "src/aetherquantum/render.py",
+      "scripts/smoke.py"
+    ]
   },
   {
     "id": "E3",
@@ -637,11 +961,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Bloch, pair correlations, Schmidt spectrum and density; native visual and tooltip acceptance open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bloch/entropy numerics and CPU geometry; interactive camera/manual tooltips limited.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_channels",
+      "tests/test_reference.py::test_mixed_entropy_not_entanglement",
+      "src/aetherquantum/render.py"
+    ]
   },
   {
     "id": "E4",
@@ -665,11 +1004,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Experiment controls, selected branches, sweep point and playback; latency target and replay stress open."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Exact sampled observation hash reconstruction and progress; physical event-loop target remains. d49 Windows hosted gap ~0.484s exceeded reference target (hosted informational).",
+    "acceptance_evidence_paths": [
+      "tests/test_closure.py::test_selected_teleportation_branch",
+      "tests/test_final_assurance.py::test_exact_and_sampled_sweep_observation_reconstruction",
+      "scripts/native_qualification.py"
+    ]
   },
   {
     "id": "E5",
@@ -693,11 +1047,25 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Qt labels and shortcuts, save and shutdown; recent/recovery, high DPI and 100-cycle native tests not complete. Closure: Recovery store, recent projects, atomic failure regression; native acceptance remains. New revision verification pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Windows d49 actual platform GUI at 1.5 scale and 100 lifecycle cycles passed. Linux XCB dependency repair pending final CI; physical native review not performed.",
+    "acceptance_evidence_paths": [
+      "tests/test_recovery_adversarial.py::test_recovery_atomic_failure",
+      "scripts/native_qualification.py"
+    ]
   },
   {
     "id": "F1",
@@ -721,11 +1089,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "CLI, SDK and examples; all commands/platform and exit-code adversaries need full qualification."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "CLI/SDK parity, typed errors, all documented headless commands and exports; actual final installed-path run pending.",
+    "acceptance_evidence_paths": [
+      "tests/test_cli.py",
+      "tests/test_final_assurance.py::test_full_sweep_exports_and_ambiguous_cli",
+      "scripts/smoke.py"
+    ]
   },
   {
     "id": "F2",
@@ -749,11 +1132,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "SVG/PNG/MP4 encoder, data/SRT/frame mapping; real smoke and full visual acceptance pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "180 decoded frames plus duration and representative frame extraction; physical/manual frame review and encoder-failure injection remain.",
+    "acceptance_evidence_paths": [
+      "scripts/smoke.py",
+      "tests/test_interop.py::test_integrity",
+      "src/aetherquantum/render.py"
+    ]
   },
   {
     "id": "F3",
@@ -777,11 +1175,27 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Restricted QASM and local exchange; full peer interoperability and all envelope variants open. Closure: 30 multiregister QASM tests, state/density/counts envelopes, source digest validation; real peer integration deferred. New revision verification pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "30+30 circuits and three envelope kinds; real sibling peer integration explicitly deferred K3.",
+    "acceptance_evidence_paths": [
+      "tests/test_interop.py::test_qasm_roundtrip",
+      "tests/test_recovery_adversarial.py::test_multiregister_roundtrip",
+      "tests/test_exchange.py",
+      "tests/test_mutation_contracts.py"
+    ]
   },
   {
     "id": "F4",
@@ -805,11 +1219,26 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Both installation scripts, hashed wheelhouse and dependency inventory generation; observed platform release qualification pending. Closure: Actual notice file extraction and encoder license inventory; owner license/distribution review open. New revision verification pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "d49 actual offline installer passed all four lanes; both Windows native/GUI passed, Ubuntu isolated-network smoke passed. MIT source license selected; bundled redistribution not approved.",
+    "acceptance_evidence_paths": [
+      "scripts/release_qualification.py",
+      "tests/test_final_assurance.py::test_wheelhouse_hash_adversary",
+      "scripts/qualification.py"
+    ]
   },
   {
     "id": "F5",
@@ -833,11 +1262,27 @@
         "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
         "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
         "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
       }
     ],
     "status": "PARTIAL",
-    "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Cross-platform CI defined; no release claim while hard gates remain open. Closure: Reference host benchmark harness and explicit mutation falsifiers; physical host evidence and exact revision matrix pending. New revision verification pending."
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Full current-revision matrix and owner physical reference report remain open; no unconditional v1.0 claim.",
+    "acceptance_evidence_paths": [
+      "evidence/claims.json",
+      "scripts/qualify_reference.py",
+      "scripts/reference_benchmark.py",
+      "scripts/native_qualification.py"
+    ]
   },
   {
     "id": "G1",

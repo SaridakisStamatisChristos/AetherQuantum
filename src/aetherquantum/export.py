@@ -49,6 +49,13 @@ def write_run(c,result,path):
     return path/"manifest.json"
 
 def load_run(path):
+    import zipfile
+    try:return _load_run(path)
+    except (KeyError,TypeError,AttributeError,ValueError,RecursionError,zipfile.BadZipFile) as e:
+        raise ValidationError("malformed run artifact: "+str(e)) from e
+    except OSError as e:raise StorageError(str(e)) from e
+
+def _load_run(path):
     from .reference import RunResult, readonly, probabilities, checked_state, checked_density
     from .project import strict_object,reject_constant
     from types import MappingProxyType

@@ -94,6 +94,7 @@ def trace_distance(rho,sigma):
 def top_probabilities(p,k=32):
     p=np.asarray(p)
     if type(k) is not int or k<1: raise ValidationError("positive top-k required")
+    if p.ndim!=1 or not len(p) or not np.isrealobj(p) or not np.isfinite(p).all() or p.min()<0 or abs(p.sum()-1)>1e-10:raise ValidationError("invalid probability distribution")
     # Deterministic ordering including boundary ties, without allocating a dense permutation.
     if k>=len(p): indices=np.arange(len(p))
     else:

@@ -18,4 +18,18 @@ The harness records actual timings, two warmups, ten measured runs, failures, wo
 
 ## Distribution review
 
-The qualification workflow captures installed transitive metadata, actual notice file copies and digests, lock hashes, SBOM, and the actual FFmpeg/ffprobe version/license outputs. See THIRD_PARTY_NOTICES.md. Owner license and approval of the concrete binary distribution configuration remain external decisions. Source operation is not a blanket redistribution approval.
+The qualification workflow captures installed transitive metadata, actual notice file copies and digests, lock hashes, SBOM, and the actual FFmpeg/ffprobe version/license outputs. See THIRD_PARTY_NOTICES.md. MIT applies to original project source. Approval of a concrete bundled binary distribution remains a separate external decision. Source operation is not a blanket redistribution approval.
+
+## One-command physical acceptance
+
+From the repository root, after installing the studio profile and FFmpeg, disconnect the network manually if performing the disconnected qualification. The script does not modify adapters or firewall rules.
+
+Windows:
+
+    .\.venv\Scripts\python.exe scripts/qualify_reference.py qualification-local --hardware "CPU / RAM / Windows" --offline-confirmed
+
+Ubuntu:
+
+    .venv/bin/python scripts/qualify_reference.py qualification-local --hardware "CPU / RAM / Ubuntu" --offline-confirmed
+
+Omit the confirmation flag if the machine remains connected. Results include native-window screenshots, 100 lifecycle checks with process and handle counts, warm-start measurements, editor selection and event-loop timing, core benchmark medians and p95, 180-frame video, dependency notices and SHA-256 manifest. The program fails nonzero if a measured physical target or correctness check fails. It never substitutes CI for physical measurements. Review screenshots for complete labels, legends, clipping, contrast, keyboard focus, and verify the Bell, noise and QFT figures against their numerical data. Record manual findings in the local report; manual acceptance is not generated automatically.

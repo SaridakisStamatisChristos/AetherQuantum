@@ -88,3 +88,26 @@ def test_full_sweep_exports_and_ambiguous_cli(tmp_path,capsys):
         for i,row in enumerate(rows):
             assert arrays["seed"][i]==row["seed"] and arrays["run_hash"][i]==row["run_hash"]
             assert float(csvrows[i]["estimate"])==row["estimate"]==arrays["estimate"][i]
+
+def test_no_explicit_dense_operator_allocation(monkeypatch):
+    import aetherquantum.gates as gates
+    original=gates.np.eye
+    def bounded_eye(n,*args,**kwargs):
+        assert n<=8,"full-system operator allocated"
+        return original(n,*args,**kwargs)
+    monkeypatch.setattr(gates.np,"eye",bounded_eye)
+    c=Circuit.empty(12).h(0).cx(0,11).gate("ccx",(0,11,3)).ry(7,.3)
+    r=simulate(c)
+    assert r.statevector.shape==(4096,) and abs(np.linalg.norm(r.statevector)-1)<1e-10
+
+@pytest.mark.parametrize("bad",[[],[float("nan"),1],[-.1,1.1],[.2,.2],[[1,0]]])
+def test_invalid_topk_distribution(bad):
+    with pytest.raises(ValidationError):analyze.top_probabilities(bad)
+
+def test_malformed_manifest_has_typed_cli_error(tmp_path,capsys):
+    import json
+    from aetherquantum.cli import main
+    p=tmp_path/"manifest.json";p.write_text("[]")
+    assert main(["export",str(p),"--format","json","--out",str(tmp_path/"out.json")])==2
+    assert json.loads(capsys.readouterr().err)["error"]=="validation"
+    assert not (tmp_path/"out.json").exists()

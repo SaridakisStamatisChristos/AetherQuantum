@@ -132,10 +132,14 @@ The local versioned envelope supports statevectors, density matrices and shot co
 
 ## Verification and release policy
 
-Baseline [run 47367220958](https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958) passed Windows and Ubuntu, Python 3.11 and 3.12: 60 tests per lane, hashed offline wheel installs, real media and GUI smoke. Closure changes require fresh CI. See [reference hardware procedure](docs/reference-hardware-qualification.md), [closure status](docs/closure-campaign.md), and [license notices](THIRD_PARTY_NOTICES.md). Native-display latency and physical hardware results are not inferred from hosted CI.
+Baseline [run 47367220958](https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958) passed Windows and Ubuntu, Python 3.11 and 3.12: 60 tests per lane, hashed offline wheel installs, real media and GUI smoke. The subsequent [closure matrix](https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676) passed 84 tests on each of four lanes. The expanded final assurance adds real installer invocation, blocked Python networking, Linux network namespace, platform GUI testing, 100 lifecycle cycles and reference-machine evidence collection; see [criterion mapping](docs/final-assurance.md). See [reference hardware procedure](docs/reference-hardware-qualification.md), [closure status](docs/closure-campaign.md), and [license notices](THIRD_PARTY_NOTICES.md). Native-display latency and physical hardware results are not inferred from hosted CI.
 
 ## Development roadmap
 
 <p align="center"><img src="docs/images/campaign-roadmap.svg" alt="All twelve A through L campaigns, five subcampaigns each" width="100%"></p>
 
 The [original master specification](docs/AetherQuantum-Master-Implementation-Handoff.md) is immutable and includes every A1–L5 contract. G–L are not initial release claims. The [future development entry point](docs/advanced-development.md) identifies the exact preserved source and expansion order.
+
+## License
+
+Original AetherQuantum source and documentation are distributed under the [MIT License](LICENSE). Qt/PySide6, FFmpeg and all other dependencies retain their respective licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). This is a source-install project, not an approved bundled binary distribution.

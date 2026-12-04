@@ -8,7 +8,7 @@ for dist in sorted(md.distributions(),key=lambda d:(d.metadata.get("Name") or ""
     if not name:continue
     notices=[]
     for f in dist.files or []:
-        if any(s in f.name.lower() for s in ("license","licence","copying","notice")) and ".dist-info" in str(f):
+        if any(s in f.name.lower() for s in ("license","licence","copying","notice")) and (".dist-info" in str(f) or "licenses" in str(f).lower()):
             p=dist.locate_file(f)
             if p.is_file():
                 with p.open("rb") as stream: digest=hashlib.file_digest(stream,"sha256").hexdigest()
@@ -36,6 +36,7 @@ for p in packages:
     else:decision="NOTICE_CAPTURED_REVIEW_REQUIRED"
     review.append({"name":p["name"],"version":p["version"],"decision":decision,"notice_count":len(p["notice_files"])})
 (root/"license-review.json").write_text(json.dumps({"distribution_approved":False,"packages":review},indent=2),encoding="utf-8")
+assert any(p["decision"]=="PROJECT_MIT_NOTICE_PRESENT" for p in review), "AetherQuantum wheel missing MIT license evidence"
 for tool in ("ffmpeg","ffprobe"):
     executable=shutil.which(tool)
     if executable:

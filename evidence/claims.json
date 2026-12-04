@@ -27,8 +27,8 @@
     },
     {
       "id": "distribution",
-      "status": "BLOCKED",
-      "claim": "Repository license not selected; third-party legal review pending"
+      "status": "PARTIAL",
+      "claim": "MIT source license selected in d49f4b6; concrete third-party bundled binary distribution approval remains unverified."
     },
     {
       "id": "green-baseline-26d0448",
@@ -47,6 +47,27 @@
       "id": "reference-physical-host",
       "status": "UNVERIFIED",
       "claim": "Owner-run measurement harness implemented; physical machine inaccessible"
+    },
+    {
+      "id": "verified-closure-baseline",
+      "status": "OBSERVED",
+      "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+      "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+      "observed": "4/4 green, 84 tests per lane"
+    },
+    {
+      "id": "expanded-native-qualification",
+      "status": "PARTIAL",
+      "revision": "d49f4b6c78fba01d1d74ac838bc66ab2b324ce0c",
+      "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47410584270",
+      "observed": "89 tests per lane; Windows 2/2 full pass including platform GUI at 1.5x and 100 open/close; Ubuntu installer, all tests, smoke and isolated network passed, XCB plugin initialization failed. Windows hosted event-loop gap ~0.484s; timings from coarse Windows monotonic clock not suitable as reference."
+    },
+    {
+      "id": "expanded-scoped",
+      "status": "OBSERVED",
+      "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+      "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+      "observed": "91 numerical tests and 2 desktop tests green"
     }
   ]
 }

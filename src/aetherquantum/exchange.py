@@ -36,6 +36,11 @@ def export_exchange(result,path,kind=None):
     return path/"exchange.json"
 
 def load_exchange(path):
+    try:return _load_exchange(path)
+    except (KeyError,TypeError,AttributeError,ValueError,RecursionError) as e:raise ValidationError("malformed exchange artifact: "+str(e)) from e
+    except OSError as e:raise StorageError(str(e)) from e
+
+def _load_exchange(path):
     path=Path(path)
     if path.is_symlink():raise ValidationError("exchange manifest symlink")
     with path.open("rb") as f:raw=f.read(4*1024**2+1)

@@ -81,15 +81,15 @@ def main():
             rec={"target_median_seconds":target,"samples":[],"failures":[],"warmups":2,"circuit_hash":simulation_hash(c) if c else None,"seed":s.seed if s else None,"estimate_peak_bytes":estimate(c,s).peak_bytes if c else None}
             out["workloads"][name]=rec
             for i in range(12):
+                result=None
                 baseline=rss();peak=[baseline];stop=threading.Event()
                 def sample():
                     while not stop.wait(.005):peak[0]=max(peak[0],rss())
-                t=threading.Thread(target=sample,daemon=True);t.start();start=time.monotonic()
-                result=None
+                t=threading.Thread(target=sample,daemon=True);t.start();start=time.perf_counter()
                 try:result=fn()
                 except Exception as e:rec["failures"].append({"repeat":i,"error":repr(e)})
                 finally:
-                    seconds=time.monotonic()-start;peak[0]=max(peak[0],rss());stop.set();t.join()
+                    seconds=time.perf_counter()-start;peak[0]=max(peak[0],rss());stop.set();t.join()
                 if result is not None and name in ("state_12q_200g","state_18q_100g"):
                     try:verify_ideal_result(c,result)
                     except Exception as e:rec["failures"].append({"repeat":i,"oracle_error":repr(e)})

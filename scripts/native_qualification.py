@@ -25,7 +25,7 @@ def main():
         w=Studio(project);w.recovery=RecoveryStore(a.out/"recovery");w.error=lambda e: (_ for _ in ()).throw(RuntimeError(str(e)));w.show();app.processEvents();return w
     def close(w):
         w.dirty=False;w.close();w.deleteLater();QtCore.QCoreApplication.sendPostedEvents(None,QtCore.QEvent.Type.DeferredDelete);app.processEvents()
-    start=time.monotonic();w=fresh();startup=time.monotonic()-start
+    start=time.perf_counter();w=fresh();startup=time.perf_counter()-start
     assert w.isVisible()
     w.kind.setCurrentText("h");w.operands.setText("0");w.edit("insert")
     w.kind.setCurrentText("cx");w.operands.setText("0,1");w.edit("insert")
@@ -48,25 +48,34 @@ def main():
     assert w.wire.maximum()==7 and w.gate_offset.maximum()==999
     latency=[]
     for i in range(20):
-        t=time.monotonic();w.table.selectRow(i);app.processEvents();latency.append(time.monotonic()-t)
-    gaps=[];last=[time.monotonic()]
+        t=time.perf_counter();w.table.selectRow(i);app.processEvents();latency.append(time.perf_counter()-t)
+    gaps=[];last=[time.perf_counter()]
     timer=QtCore.QTimer();timer.setInterval(10)
     def tick():
-        now=time.monotonic();gaps.append(now-last[0]);last[0]=now
+        now=time.perf_counter();gaps.append(now-last[0]);last[0]=now
     timer.timeout.connect(tick);timer.start()
-    w.run();deadline=time.monotonic()+30
+    w.run();deadline=time.perf_counter()+30
     while w.session.active or w.session.pending:
-        if time.monotonic()>deadline:raise RuntimeError("GUI worker timeout")
+        if time.perf_counter()>deadline:raise RuntimeError("GUI worker timeout")
         app.processEvents();QTest.qWait(5)
     timer.stop();assert w.result is not None
     scale=w.devicePixelRatioF();assert w.grab().save(str(a.out/"large-editor.png"))
     close(w)
     proc=psutil.Process();before=len(proc.children(recursive=True))
-    for _ in range(100):
-        w=fresh();close(w)
-    after=len(proc.children(recursive=True));assert after<=before
-    report={"scope":"hosted platform or virtual desktop" if a.hosted else "owner-run desktop","platform_plugin":backend,"device_pixel_ratio":scale,"startup_seconds":startup,"selection_seconds":latency,"selection_p95_seconds":sorted(latency)[18],"event_loop_gap_max_seconds":max(gaps,default=0),"event_loop_samples":len(gaps),"lifecycle_cycles":100,"child_processes_before":before,"child_processes_after":after,"manual_visual_review":"UNVERIFIED","physical_display_attested":False}
+    handle_count=proc.num_handles if os.name=="nt" else proc.num_fds
+    handles_before=handle_count();starts=[]
+    for i in range(100):
+        t=time.perf_counter();w=fresh();elapsed=time.perf_counter()-t
+        if 2<=i<12:starts.append(elapsed)
+        close(w)
+    after=len(proc.children(recursive=True));handles_after=handle_count()
+    assert after<=before and handles_after-handles_before<=32, "unbounded worker/handle growth"
+    assert len(starts)==10 and gaps
+    startup_median=statistics.median(starts);selection_p95=sorted(latency)[18];gap=max(gaps)
+    targets={"warm_startup":startup_median<=5,"selection_p95":selection_p95<=.1,"event_loop_gap":gap<=.25}
+    report={"scope":"hosted platform or virtual desktop" if a.hosted else "owner-run desktop","platform_plugin":backend,"device_pixel_ratio":scale,"startup_first_seconds":startup,"warm_startup_samples_seconds":starts,"warm_startup_median_seconds":startup_median,"selection_seconds":latency,"selection_p95_seconds":selection_p95,"event_loop_gap_max_seconds":gap,"targets":targets,"event_loop_samples":len(gaps),"lifecycle_cycles":100,"child_processes_before":before,"child_processes_after":after,"handles_before":handles_before,"handles_after":handles_after,"manual_visual_review":"UNVERIFIED","physical_display_attested":False}
     (a.out/"report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     print(json.dumps(report,indent=2))
+    return 0 if a.hosted or all(targets.values()) else 1
 
-if __name__=="__main__":main()
+if __name__=="__main__":raise SystemExit(main())
