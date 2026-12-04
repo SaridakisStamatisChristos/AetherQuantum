@@ -126,12 +126,15 @@ def main(argv=None):
             p.mkdir()
             rows=result["rows"]
             (p/"sweep.json").write_bytes(canonical(result))
-            columns=("index","parameter","value","observable","estimate","shots","ci_low","ci_high","run_hash")
+            columns=("index","parameter","value","observable","estimate","shots","ci_low","ci_high","semantics","seed","run_hash")
             with (p/"sweep.csv").open("x",encoding="utf-8",newline="") as f:
                 w=csv.writer(f);w.writerow(columns)
                 for row in rows:
                     w.writerow([("'"+v if isinstance(v,str) and v.startswith(("=","+","-","@")) else v) for v in (row[k] for k in columns)])
-            np.savez(p/"sweep.npz",value=[r["value"] for r in rows],estimate=[r["estimate"] for r in rows],index=[r["index"] for r in rows])
+            arrays={k:np.asarray([r[k] for r in rows],dtype=np.float64) for k in ("value","estimate","ci_low","ci_high")}
+            arrays.update({k:np.asarray([r[k] for r in rows],dtype=np.uint64) for k in ("index","shots","seed")})
+            arrays.update({k:np.asarray([r[k] for r in rows],dtype=str) for k in ("parameter","observable","semantics","run_hash")})
+            np.savez(p/"sweep.npz",**arrays)
             print_json({"output":str(p),"scientific_hash":result["scientific_hash"]})
         elif a.command=="qasm":
             p=require_new(a.out)

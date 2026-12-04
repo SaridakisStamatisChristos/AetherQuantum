@@ -49,7 +49,7 @@ if os.name!="nt":
     run("isolated-network-smoke",["sudo","unshare","--net","--setgid",str(os.getgid()),"--setuid",str(os.getuid()),"env","QT_QPA_PLATFORM=offscreen","MPLBACKEND=Agg",py,"scripts/smoke.py","--gui","--video","--evidence-dir",evidence/"isolated-media"],env)
 native=dict(env,QT_QPA_PLATFORM="windows" if os.name=="nt" else "xcb",QT_SCALE_FACTOR="1.5")
 cmd=[py,"scripts/native_qualification.py",evidence/"native","--hosted"]
-if os.name!="nt":cmd=["xvfb-run","-a","-s","-screen 0 1920x1080x24",*cmd]
+if os.name!="nt":cmd=["xvfb-run","-a","-s","-screen 0 2560x1600x24",*cmd]
 run("platform-desktop-qualification",cmd,native)
 report["status"]="all_automated_steps_passed"
 (evidence/"report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")

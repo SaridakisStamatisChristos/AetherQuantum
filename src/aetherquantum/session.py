@@ -12,7 +12,7 @@ from .project import canonical
 import hashlib
 from .project import simulation_hash
 from .errors import QuantumError, Cancelled, StorageError, ValidationError
-from .experiments import sweep
+from .experiments import sweep,inspect_sweep_observation
 
 def snapshot(c,s,boundary,cancel=None,forced=None,checkpoint=None,progress=None):
     if type(boundary) is not int or not 0<=boundary<=len(c.operations):raise ValidationError('invalid boundary')
@@ -22,18 +22,18 @@ def snapshot(c,s,boundary,cancel=None,forced=None,checkpoint=None,progress=None)
     if e.effective_mode=="trajectory":
         # Replay the same indexed last-shot branch, without a new measurement.
         prefix=c.operations[:boundary]
-        if forced is not None:forced=tuple(forced)[:sum(o.kind in ("measure","reset") for o in prefix)]
+        if forced is not None and boundary<len(c.operations):forced=tuple(forced)[:sum(o.kind in ("measure","reset") for o in prefix)]
         a,reg,trace,p=trajectory(c,prefix,s,index=s.shots-1,forced=forced,cancel=cancel,trace=True)
         return RunResult("trajectory","conditional_selected_branch" if forced is not None else "conditional_replayed_branch",readonly(a),None,None,MappingProxyType({}),
                          c.classical_bits,reg,trace,MappingProxyType({"boundary":boundary,"circuit_hash":simulation_hash(c),
-                         "seed":s.seed,"branch_probability":p,"shot_index":None if forced is not None else s.shots-1,"status":"snapshot_only"}))
+                         "seed":s.seed,"branch_probability":p,"shot_index":None if forced is not None else s.shots-1,"status":"snapshot_only","snapshot_id":hashlib.sha256(canonical({"key":identity(c,s,forced),"boundary":boundary})).hexdigest()}),status="snapshot_only")
     mode="density" if s.mode=="density" else "statevector"
     return _simulate(c,replace(s,mode=mode,boundary=boundary),cancel=cancel,checkpoint=checkpoint,progress=progress)
 
 def encode_result(r):
     return {"mode":r.mode,"semantics":r.semantics,"statevector":r.statevector,"density":r.density,
             "probabilities":r.probabilities,"counts":dict(r.counts),"classical_width":r.classical_width,
-            "classical_record":r.classical_record,"trace":r.trace,"manifest":dict(r.manifest)}
+            "classical_record":r.classical_record,"trace":r.trace,"manifest":dict(r.manifest),"status":r.status}
 
 def decode_result(p):
     for k in ("statevector","density","probabilities"): p[k]=readonly(p[k])
@@ -49,6 +49,8 @@ def worker(conn,token,c,s,boundary,job,checkpoint=None):
             conn.send(("progress",(done,total)));last=now
     try:
         if job[0]=="sweep": result=sweep(c,job[1],job[2],s,job[3],cancel=token,progress=progress)
+        elif job[0]=="sweep_point":
+            prepared,r=inspect_sweep_observation(c,s,job[1],cancel=token);result={"circuit":prepared,"result":encode_result(r),"row":job[1]}
         elif job[0]=="video":
             from .render import animate
             result=str(animate(c,s,job[1],fps=job[2],duration=job[3],cancel=token,progress=progress))
@@ -81,8 +83,9 @@ class WorkerSession:
             self.active["token"].set()
             if self.active["cancel_at"] is None: self.active["cancel_at"]=monotonic()
     def submit(self,c,s,boundary,job=("snapshot",)):
-        e=estimate(c,s)
+        e=estimate(c,replace(s,mode='statevector') if job[0] in ('sweep','sweep_point') and s.mode=='terminal_shots' else s)
         if type(boundary) is not int or not 0<=boundary<=len(c.operations): raise ValidationError("invalid boundary")
+        if job[0]=="snapshot" and s.boundary is not None and boundary!=s.boundary:raise ValidationError("conflicting snapshot boundary")
         if self.active and self.active["job"][0]=="video":
             raise StorageError("an export is running; cancel it explicitly")
         self.invalidate(clear_cache=False)

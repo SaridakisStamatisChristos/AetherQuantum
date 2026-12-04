@@ -24,12 +24,20 @@ with tempfile.TemporaryDirectory() as d:
     cli("run",path,"--mode","terminal_shots","--shots",128,"--out",root/"run")
     cli("qasm","export",path,"--out",root/"bell.qasm")
     cli("qasm","import",root/"bell.qasm","--out",root/"imported.aqproj")
+    cli("experiment","list")
+    cli("experiment","run","teleportation","--shots",16,"--out",root/"teleport")
+    cli("experiment","save","bloch","--out",root/"sweep.aqproj")
+    cli("sweep",root/"sweep.aqproj","--param","theta","--start",0,"--stop",6.283185307179586,"--count",101,"--observable","Z0","--out",root/"sweep")
+    cli("exchange","export",root/"run"/"manifest.json","--kind","counts","--out",root/"exchange")
+    assert cli("exchange","validate",root/"exchange"/"exchange.json")["valid"]
+    for fmt in ("csv","npz","json"):cli("export",root/"run"/"manifest.json","--format",fmt,"--out",root/("data."+fmt))
     if a.video:
         cli("export",root/"run"/"manifest.json","--format","svg","--out",root/"bell.svg")
         cli("export",root/"run"/"manifest.json","--format","png","--out",root/"bell.png")
         cli("animate",path,"--mode","terminal_shots","--shots",128,"--out",root/"bell.mp4","--fps",30,"--duration",6)
         manifest=json.loads((root/"bell.frames.json").read_text())
-        assert len(manifest["frames"])==180
+        assert len(manifest["frames"])==180 and manifest["frames"][0]["boundary"]==0 and manifest["frames"][-1]["boundary"]==len(c.operations)
+        assert abs(float(manifest["decoded"]["duration"])-6)<=1/30
         from PIL import Image
         assert Image.open(root/"bell.png").size==(1920,1080)
         import xml.etree.ElementTree as ET
@@ -38,6 +46,9 @@ with tempfile.TemporaryDirectory() as d:
             a.evidence_dir.mkdir(parents=True,exist_ok=True)
             for name in ("bell.mp4","bell.png","bell.svg","bell.frames.json","bell.srt"):shutil.copyfile(root/name,a.evidence_dir/name)
             shutil.copytree(root/"run",a.evidence_dir/"bell-run",dirs_exist_ok=True)
+            for b in sorted({x["boundary"] for x in manifest["frames"]}):
+                frame=next(x for x in manifest["frames"] if x["boundary"]==b)
+                subprocess.run([shutil.which("ffmpeg"),"-v","error","-ss",str(frame["video_seconds"]),"-i",str(root/"bell.mp4"),"-frames:v","1",str(a.evidence_dir/f"boundary-{b}.png")],check=True)
     if a.gui:
         from PySide6 import QtWidgets
         from aetherquantum.studio import Studio

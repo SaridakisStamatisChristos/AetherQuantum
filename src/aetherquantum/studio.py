@@ -11,8 +11,8 @@ from .project import Project, save_project, load_project, simulation_hash
 from .admission import RunSpec
 from .gates import REGISTRY
 from .experiments import list_experiments,load_experiment
-from .session import WorkerSession
-from .render import figure,save_figure
+from .session import WorkerSession,decode_result
+from .render import figure,save_figure,build_figure
 from .export import write_run
 from .errors import QuantumError, ValidationError
 from .reference import simulate
@@ -25,12 +25,14 @@ class Studio(W.QMainWindow):
         self.setWindowTitle("AetherQuantum • Scientific laboratory")
         self.resize(1280,800)
         self.project=project or Project((Circuit.empty(2,2),))
-        self.circuit=self.project.circuits[0]
+        self.selected_index=next((i for i,c in enumerate(self.project.circuits) if c.id==self.project.view.get('selected_circuit')),0)
+        self.circuit=self.project.circuits[self.selected_index];self.inspected=None;self.sweep_spec=None
         self.path=None;self.recovery=RecoveryStore(Path(QtCore.QStandardPaths.writableLocation(QtCore.QStandardPaths.StandardLocation.AppLocalDataLocation))/ 'recovery');self.result=None;self.undo=[];self.redo=[];self.dirty=False
         self.session=WorkerSession();self.boundary=0;self.dark=True
         self.canvas=None;self.nav=None;self.playing=False;self.request_boundary=0
         self._build()
         self._refresh()
+        self.restore_view()
         self.recovery_timer=QtCore.QTimer(self);self.recovery_timer.setSingleShot(True);self.recovery_timer.timeout.connect(self.autosave)
         self.timer=QtCore.QTimer(self);self.timer.timeout.connect(self.poll);self.timer.start(35)
         self.statusBar().showMessage("Local CPU • edit a circuit or choose an experiment")
@@ -63,6 +65,8 @@ class Studio(W.QMainWindow):
         self._button("Load experiment",self.load_template,left)
         self.theory=W.QLabel();self.theory.setWordWrap(True);left.addWidget(self.theory)
         left.addWidget(W.QLabel("CIRCUIT INSPECTOR"))
+        self.circuit_picker=self._combo([c.name for c in self.project.circuits],"Project circuit");self.circuit_picker.setCurrentIndex(self.selected_index);left.addWidget(self.circuit_picker)
+        self.circuit_picker.currentIndexChanged.connect(self.select_circuit)
         form=W.QFormLayout();left.addLayout(form)
         self.qwidth=self._spin(1,24,self.circuit.qubits,"Qubit width")
         self.cwidth=self._spin(0,64,self.circuit.classical_bits,"Classical bit width")
@@ -114,7 +118,33 @@ class Studio(W.QMainWindow):
         self.branch.editingFinished.connect(self.invalidate_result);self.implicit.toggled.connect(self.invalidate_result);self.seed.editingFinished.connect(self.invalidate_result);self.shots.valueChanged.connect(self.invalidate_result);self.bindings.editingFinished.connect(self.invalidate_result)
 
     def current_project(self):
-        return replace(self.project,circuits=(self.circuit,)+self.project.circuits[1:])
+        circuits=list(self.project.circuits);circuits[self.selected_index]=self.circuit
+        view={**self.project.view,"selected_circuit":self.circuit.id,"selected_boundary":self.boundary,"theme":self.theme.currentText().lower()}
+        runs=self.project.runs
+        try:
+            s=self.spec()
+            row={"circuit_id":self.circuit.id,"mode":s.mode,"backend":s.backend,"shots":s.shots,"seed":s.seed,"bindings":s.bindings,"precision":s.precision}
+            runs=tuple(r for r in runs if r["circuit_id"]!=self.circuit.id)+(row,)
+        except (ValueError,QuantumError):pass
+        return replace(self.project,circuits=tuple(circuits),view=view,runs=runs)
+    def restore_view(self):
+        theme=self.project.view.get("theme")
+        if theme in ("light","dark"):self.theme.setCurrentText(theme.title())
+        bound=self.project.view.get("selected_boundary",0)
+        if type(bound) is int:self.boundary=max(0,min(bound,len(self.circuit.operations)));self.bound.setValue(self.boundary)
+        self.restore_run()
+    def restore_run(self):
+        row=next((r for r in self.project.runs if r["circuit_id"]==self.circuit.id),{})
+        self.mode.setCurrentText(row.get("mode","statevector"))
+        self.backend.setCurrentText(row.get("backend","reference_cpu"))
+        self.seed.setText(str(row.get("seed",42)));self.shots.setValue(row.get("shots",1024))
+        self.bindings.setText(",".join(f"{k}={v}" for k,v in row.get("bindings",{}).items()))
+        self.branch.clear();self.implicit.setChecked(False)
+    def select_circuit(self,index):
+        if not 0<=index<len(self.project.circuits) or index==self.selected_index:return
+        self.project=self.current_project();self.selected_index=index;self.circuit=self.project.circuits[index]
+        self.undo.clear();self.redo.clear();self.boundary=0;self.invalidate_result();self.restore_run();self._refresh()
+
     def autosave(self):
         if self.dirty:
             try:self.recovery.save(self.current_project())
@@ -147,7 +177,7 @@ class Studio(W.QMainWindow):
     def error(self,e):
         self.statusBar().showMessage(str(e));W.QMessageBox.warning(self,"AetherQuantum",str(e))
     def invalidate_result(self,*_):
-        self.session.invalidate();self.result=None;self.playing=False;self.sweep_data=None
+        self.session.invalidate();self.result=None;self.playing=False;self.sweep_data=None;self.inspected=None;self.sweep_spec=None
         self.statusBar().showMessage("Settings changed • previous observation is stale")
         if self.canvas:self.canvas.setEnabled(False)
     def commit(self,c):
@@ -165,6 +195,8 @@ class Studio(W.QMainWindow):
             values=(str(i+1),op.gate or op.kind,",".join(map(str,op.qubits)),",".join("$"+p.name if isinstance(p,Parameter) else str(p) for p in op.params),",".join(map(str,op.cbits)))
             for j,v in enumerate(values):self.table.setItem(i,j,W.QTableWidgetItem(v))
         self.table.blockSignals(False)
+        self.circuit_picker.setItemText(self.selected_index,self.circuit.name)
+        self.draw()
     def inspect(self):
         row=self.table.currentRow()
         if not 0<=row<len(self.circuit.operations):return
@@ -205,7 +237,11 @@ class Studio(W.QMainWindow):
     def confirm_discard(self):
         return not self.dirty or W.QMessageBox.question(self,"Unsaved project","Discard unsaved edits?",W.QMessageBox.StandardButton.Yes|W.QMessageBox.StandardButton.No)==W.QMessageBox.StandardButton.Yes
     def install_project(self,p):
-        self.recovery_timer.stop();self.autosave();self.project=p;self.circuit=p.circuits[0];self.bindings.setText("");self.branch.setText("");self.implicit.setChecked(False);self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh()
+        self.recovery_timer.stop();self.autosave();self.project=p
+        self.selected_index=next((i for i,c in enumerate(p.circuits) if c.id==p.view.get("selected_circuit")),0)
+        self.circuit=p.circuits[self.selected_index]
+        self.circuit_picker.blockSignals(True);self.circuit_picker.clear();self.circuit_picker.addItems([c.name for c in p.circuits]);self.circuit_picker.setCurrentIndex(self.selected_index);self.circuit_picker.blockSignals(False)
+        self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh();self.restore_view()
     def new(self):
         if self.confirm_discard():self.install_project(Project((Circuit.empty(2,2),)));self.path=None
     def open(self):
@@ -219,16 +255,13 @@ class Studio(W.QMainWindow):
         if not p:p,_=W.QFileDialog.getSaveFileName(self,"Save project","","AetherQuantum (*.aqproj)")
         if not p:return
         try:
-            if len(self.project.circuits)>1:
-                cs=(self.circuit,)+self.project.circuits[1:]
-            else:cs=(self.circuit,)
-            self.project=replace(self.project,circuits=cs)
+            self.project=self.current_project()
             save_project(self.project,p);self.path=p;self.dirty=False;self.recovery_timer.stop();self.remember_recent(p);self.recovery.discard(self.project.project_id);self.statusBar().showMessage("Project saved")
         except (QuantumError,ValueError) as e:self.error(e)
     def load_template(self):
         if not self.confirm_discard():return
         try:
-            e=load_experiment(self.catalog.currentText());self.install_project(Project((e.circuit,),e.title));self.path=None;self.dirty=True
+            e=load_experiment(self.catalog.currentText());self.install_project(Project((e.circuit,),e.title));self.path=None;self.dirty=True;self.schedule_recovery()
             self.mode.setCurrentText(e.spec.mode);self.theory.setText(e.theory)
             self.bindings.setText(",".join(f"{k}={default_value(v)}" for k,v in e.circuit.parameters))
             self.run()
@@ -239,7 +272,7 @@ class Studio(W.QMainWindow):
         if not p:return
         try:
             with open(p,"rb") as f:raw=f.read(1024*1024+1)
-            report=compile_qasm2(raw.decode("utf-8"));self.install_project(Project((report.circuit,)));self.path=None;self.dirty=True
+            report=compile_qasm2(raw.decode("utf-8"));self.install_project(Project((report.circuit,)));self.path=None;self.dirty=True;self.schedule_recovery()
         except (QuantumError,ValueError,OSError) as e:self.error(e)
     def export_qasm(self):
         p,_=W.QFileDialog.getSaveFileName(self,"Export QASM 2","","QASM (*.qasm)")
@@ -255,7 +288,7 @@ class Studio(W.QMainWindow):
         return RunSpec(mode=self.mode.currentText(),backend=self.backend.currentText(),seed=int(self.seed.text()),shots=self.shots.value(),bindings=bindings,memory_budget=128*1024**2,implicit_all=self.implicit.isChecked())
     def preview(self,b):
         try:
-            self.request_boundary=b;s=self.spec()
+            self.request_boundary=b;s=self.spec();self.inspected=None
             forced=tuple(int(x) for x in self.branch.text().split(",")) if self.branch.text().strip() else None
             if forced is not None and s.mode!="trajectory":raise ValidationError("select trajectory mode for a conditioned branch")
             self.session.submit(self.circuit,s,b,("snapshot",forced));self.result=None
@@ -278,6 +311,9 @@ class Studio(W.QMainWindow):
         if status=="error":self.playing=False;self.error(payload["message"]);return
         if kind=="video":self.statusBar().showMessage(f"Exported {payload}");return
         if kind=="sweep":self.sweep_data=payload;self.draw_sweep();return
+        if kind=="sweep_point":
+            self.inspected=(payload["circuit"],decode_result(payload["result"]));self.result=None;self.draw()
+            row=payload["row"];self.statusBar().showMessage(f'Point {row["index"]} • {row["observable"]}={row["estimate"]:.8g} • verified original run hash');return
         if payload.manifest.get("circuit_hash")!=simulation_hash(self.circuit):return
         self.result=payload;self.boundary=payload.manifest["boundary"];self.bound.setValue(self.boundary)
         self.draw();self.statusBar().showMessage(f"{payload.semantics} • boundary {self.boundary}")
@@ -290,13 +326,18 @@ class Studio(W.QMainWindow):
         self.canvas=FigureCanvasQTAgg(f);self.nav=NavigationToolbar2QT(self.canvas,self)
         self.figure_host.addWidget(self.nav);self.figure_host.addWidget(self.canvas,1);self.canvas.draw_idle()
     def draw(self,*_):
-        if not self.result:return
-        try:self.mount_figure(figure(self.circuit,self.result,qubit=self.qubit.value(),dark=self.theme.currentText()=="Dark",wire_start=self.wire.value(),gate_start=self.gate_offset.value()))
+        try:
+            settings={"qubit":self.qubit.value(),"dark":self.theme.currentText()=="Dark","wire_start":self.wire.value(),"gate_start":self.gate_offset.value()}
+            if self.inspected:
+                c,r=self.inspected;self.mount_figure(figure(c,r,**settings))
+            elif self.result:self.mount_figure(figure(self.circuit,self.result,**settings))
+            else:self.mount_figure(build_figure(self.circuit,None,None,{},"unexecuted • no scientific observation",boundary=0,**settings))
         except (QuantumError,ValueError) as e:self.error(e)
     def run_sweep(self):
         try:
             xs=np.linspace(float(self.sweep_start.text()),float(self.sweep_end.text()),self.sweep_count.value()).tolist()
-            self.session.submit(self.circuit,self.spec(),len(self.circuit.operations),("sweep",self.sweep_parameter.text(),xs,[self.sweep_obs.text()]))
+            self.sweep_spec=self.spec();self.inspected=None
+            self.session.submit(self.circuit,self.sweep_spec,len(self.circuit.operations),("sweep",self.sweep_parameter.text(),xs,[self.sweep_obs.text()]))
             self.result=None;self.sweep_data=None;self.statusBar().showMessage("Computing sweep")
         except (QuantumError,ValueError) as e:self.error(e)
     def draw_sweep(self):
@@ -309,23 +350,21 @@ class Studio(W.QMainWindow):
     def inspect_sweep_point(self):
         if not self.sweep_data:return
         row=self.sweep_data["rows"][self.sweep_point.value()]
-        # Display the actual stored observation, not an unrelated resampled readout.
-        f=Figure(figsize=(10,6));ax=f.add_subplot()
-        lo,hi=row["ci_low"],row["ci_high"];value=row["estimate"]
-        ax.errorbar([row["value"]],[value],yerr=None if lo is None else [[value-lo],[hi-value]],fmt="o",capsize=6)
-        ax.set(xlabel=row["parameter"],ylabel=row["observable"],ylim=(-1.1,1.1),title=f'Point {row["index"]} • {row["semantics"]}')
-        ax.grid(True);f.text(.05,.04,f'Shots: {row["shots"]} | Seed: {row.get("seed","unrecorded")} | Source: {row["run_hash"][:16]}')
-        self.mount_figure(f)
-        self.statusBar().showMessage(f'Original observation {value:.8g} • no resampling')
+        try:
+            self.session.submit(self.circuit,self.sweep_spec,len(self.circuit.operations),("sweep_point",row))
+            self.statusBar().showMessage("Reconstructing original indexed observation")
+        except (QuantumError,ValueError) as e:self.error(e)
     def export(self):
         p,_=W.QFileDialog.getSaveFileName(self,"Export scientific output","","PNG (*.png);;SVG (*.svg);;MP4 (*.mp4);;Run manifest directory (*.aqrun)")
         if not p:return
         try:
             if p.endswith(".mp4"):
                 self.session.submit(self.circuit,self.spec(),len(self.circuit.operations),("video",p,30,6.));self.statusBar().showMessage("Encoding offline video")
-            elif not self.result:raise ValidationError("run a circuit before export")
-            elif p.endswith((".png",".svg")):save_figure(self.circuit,self.result,p,dark=self.theme.currentText()=="Dark")
-            else:write_run(self.circuit,self.result,p)
+            else:
+                c,r=self.inspected or (self.circuit,self.result)
+                if not r:raise ValidationError("run a circuit before export")
+                if p.endswith((".png",".svg")):save_figure(c,r,p,dark=self.theme.currentText()=="Dark")
+                else:write_run(c,r,p)
         except (QuantumError,OSError,ValueError) as e:self.error(e)
     def closeEvent(self,event):
         if not self.confirm_discard():event.ignore();return

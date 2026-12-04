@@ -22,7 +22,7 @@ def main():
     backend=app.platformName()
     if backend in ("offscreen","minimal"):raise RuntimeError("platform GUI test requires a window-system backend")
     def fresh(project=None):
-        w=Studio(project);w.recovery=RecoveryStore(a.out/"recovery");w.show();app.processEvents();return w
+        w=Studio(project);w.recovery=RecoveryStore(a.out/"recovery");w.error=lambda e: (_ for _ in ()).throw(RuntimeError(str(e)));w.show();app.processEvents();return w
     def close(w):
         w.dirty=False;w.close();w.deleteLater();QtCore.QCoreApplication.sendPostedEvents(None,QtCore.QEvent.Type.DeferredDelete);app.processEvents()
     start=time.monotonic();w=fresh();startup=time.monotonic()-start
@@ -35,12 +35,14 @@ def main():
     w.result=simulate(w.circuit);w.draw();w.canvas.draw();app.processEvents()
     assert abs(w.result.probability("11")-.5)<1e-10
     assert w.grab().save(str(a.out/"bell.png"))
+    save_project(w.current_project(),a.out/"bell.aqproj")
     for name in ("noisy_bell","qft"):
         # Catalog IDs differ across revisions; use known available name via lookup below.
         from aetherquantum.experiments import list_experiments
         if name not in list_experiments():name=next(x for x in list_experiments() if "noise" in x or "damping" in x)
         ex=load_experiment(name);w.install_project(Project((ex.circuit,),ex.title));w.result=simulate(ex.circuit,ex.spec);w.draw();w.canvas.draw();app.processEvents()
         assert w.grab().save(str(a.out/(name+".png")))
+        save_project(w.current_project(),a.out/(name+".aqproj"))
     c=replace(Circuit.empty(8),operations=tuple(Operation("gate",(i%8,),"h") for i in range(1000)))
     w.install_project(Project((c,)));w.result=simulate(c);w.draw();w.canvas.draw();app.processEvents()
     assert w.wire.maximum()==7 and w.gate_offset.maximum()==999

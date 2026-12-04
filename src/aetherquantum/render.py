@@ -26,11 +26,15 @@ def build_figure(c,state,p,counts,semantics,*,boundary,qubit=0,dark=True,camera=
     ink="#e4edf7" if dark else "#142235"; accent="#59d3ef" if dark else "#087d9a"
     orange="#f4b65d" if dark else "#9b5300"; grid="#344b65" if dark else "#bbc9d8"
     fig=Figure(figsize=(16,9),dpi=120,facecolor=bg,layout="constrained")
-    gs=fig.add_gridspec(3,4,height_ratios=[1.35,1,1])
-    circuit=fig.add_subplot(gs[0,:]); hist=fig.add_subplot(gs[1,0:2]); amp=fig.add_subplot(gs[2,0])
-    density=fig.add_subplot(gs[2,1]); sphere=fig.add_subplot(gs[1:,2],projection="3d")
-    correlations=fig.add_subplot(gs[1,3]); spectrum=fig.add_subplot(gs[2,3])
-    for ax in (circuit,hist,amp,density,sphere,correlations,spectrum):
+    unexecuted=state is None and p is None and not counts
+    if unexecuted:
+        circuit=fig.add_subplot();axes=(circuit,)
+    else:
+        gs=fig.add_gridspec(3,4,height_ratios=[1.35,1,1])
+        circuit=fig.add_subplot(gs[0,:]);hist=fig.add_subplot(gs[1,0:2]);amp=fig.add_subplot(gs[2,0])
+        density=fig.add_subplot(gs[2,1]);sphere=fig.add_subplot(gs[1:,2],projection="3d")
+        correlations=fig.add_subplot(gs[1,3]);spectrum=fig.add_subplot(gs[2,3]);axes=(circuit,hist,amp,density,sphere,correlations,spectrum)
+    for ax in axes:
         ax.set_facecolor(panel); ax.tick_params(colors=ink,labelsize=8); ax.title.set_color(ink)
         ax.xaxis.label.set_color(ink); ax.yaxis.label.set_color(ink)
         for sp in ax.spines.values(): sp.set_color(grid)
@@ -72,6 +76,7 @@ def build_figure(c,state,p,counts,semantics,*,boundary,qubit=0,dark=True,camera=
     circuit.set_ylim(w1+.4+min(c.classical_bits,4)*.38,w0-.6)
     circuit.set_xticks(range(end-start),[str(i+1) for i in range(start,end)],fontsize=7)
     circuit.set_yticks([]); circuit.set_title(f"Ordered circuit • q{w0}–q{w1-1} • operations {start+1 if end else 0}–{end}",loc="left",fontsize=11)
+    if unexecuted:return fig
     if p is None and state is not None: p=probabilities(state)
     if p is not None:
         top,residual=top_probabilities(p,16); ids=[i for i,_ in top]

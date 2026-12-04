@@ -64,6 +64,38 @@ def wilson(successes,shots,z=1.959963984540054):
     half=z*sqrt(p*(1-p)/shots+z*z/(4*shots*shots))/d
     return (0.0 if successes==0 else max(0,mid-half)), (1.0 if successes==shots else min(1,mid+half))
 
+def sampled_preparation(c,spec,pauli):
+    if spec.backend!="reference_cpu":raise ValidationError("sampled sweep requires reference_cpu")
+    ops=c.operations[:spec.boundary];seen=False
+    for op in ops:
+        if op.kind=="measure":seen=True
+        elif op.kind!="barrier" and (seen or op.kind!="gate" or op.condition is not None):
+            raise ValidationError("sampled Pauli sweep requires unitary preparation and optional terminal readout")
+    prep=replace(c,operations=tuple(op for op in ops if op.kind!="measure"),classical_bits=max(c.classical_bits,c.qubits))
+    measured=tuple(q for q,p in sorted(pauli.items()) if p.upper()!="I")
+    for q in measured:
+        p=pauli[q].upper()
+        if p=="Y":prep=prep.gate("sdg",[q])
+        if p in ("X","Y"):prep=prep.h(q)
+    if measured:prep=prep.measure(measured,tuple(range(len(measured))))
+    else:prep=prep.measure([0],[0])
+    return measured,prep
+
+def inspect_sweep_observation(c,spec,row,*,cancel=None):
+    """Reconstruct exactly the selected run, including basis rotation and indexed seed."""
+    if row["parameter"] not in dict(c.parameters):raise ValidationError("unknown sweep parameter")
+    bindings={**spec.bindings,row["parameter"]:row["value"]}
+    if row["semantics"]=="sampled_pauli_expectation":
+        if spec.mode!="terminal_shots":raise ValidationError("sampled observation mode mismatch")
+        _,prepared=sampled_preparation(c,spec,parse_observable(row["observable"]))
+        run=replace(spec,bindings=bindings,boundary=None,implicit_all=False,seed=row["seed"])
+    elif row["semantics"]=="exact_model":
+        prepared=c;run=replace(spec,bindings=bindings,seed=row["seed"])
+    else:raise ValidationError("unknown observation semantics")
+    result=simulate(prepared,run,cancel=cancel)
+    if result.manifest["scientific_hash"]!=row["run_hash"]:raise ValidationError("sweep source run changed")
+    return prepared,result
+
 def sweep(c,parameter,values,spec,observables,*,cancel=None,progress=None):
     if parameter not in dict(c.parameters): raise ValidationError("unknown sweep parameter")
     if not hasattr(values,"__len__") or not 1<=len(values)<=10000: raise ResourceLimit("sweep point cap 10000")
@@ -76,22 +108,8 @@ def sweep(c,parameter,values,spec,observables,*,cancel=None,progress=None):
     sampled=spec.mode=="terminal_shots"
     jobs=[]
     if sampled:
-        if spec.backend!="reference_cpu": raise ValidationError("sampled sweep requires reference_cpu")
-        ops=c.operations[:spec.boundary]; seen=False
-        for op in ops:
-            if op.kind=="measure": seen=True
-            elif op.kind!="barrier" and (seen or op.kind!="gate" or op.condition is not None):
-                raise ValidationError("sampled Pauli sweep requires unitary preparation and optional terminal readout")
-        base=replace(c,operations=tuple(op for op in ops if op.kind!="measure"),classical_bits=max(c.classical_bits,c.qubits))
         for name,pauli in obs:
-            measured=tuple(q for q,p in sorted(pauli.items()) if p.upper()!="I")
-            prep=base
-            for q in measured:
-                p=pauli[q].upper()
-                if p=="Y": prep=prep.gate("sdg",[q])
-                if p in ("X","Y"): prep=prep.h(q)
-            if measured: prep=prep.measure(measured,tuple(range(len(measured))))
-            else: prep=prep.measure([0],[0])
+            measured,prep=sampled_preparation(c,spec,pauli)
             jobs.append((name,measured,prep))
         run_spec=replace(spec,boundary=None,implicit_all=False)
         work=sum(estimate(prep,run_spec).work for _,_,prep in jobs)*len(values)

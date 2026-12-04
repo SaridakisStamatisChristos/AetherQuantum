@@ -49,3 +49,42 @@ def test_boundary_conflict_rejected():
     c=Circuit.empty(2).h(0).cx(0,1)
     with pytest.raises(ValidationError):snapshot(c,RunSpec(boundary=1),2)
     assert snapshot(c,RunSpec(),0).probability("00")==1
+
+def test_exact_and_sampled_sweep_observation_reconstruction():
+    from aetherquantum.experiments import inspect_sweep_observation
+    c=load_experiment("bloch").circuit
+    for mode in ("statevector","terminal_shots"):
+        s=RunSpec(mode=mode,shots=256)
+        data=sweep(c,"theta",[.2,.7],s,["Y0","Z0"])
+        for row in data["rows"]:
+            prepared,result=inspect_sweep_observation(c,s,row)
+            assert result.manifest["scientific_hash"]==row["run_hash"]
+            if mode=="terminal_shots":assert sum(result.counts.values())==256
+        with pytest.raises(ValidationError):inspect_sweep_observation(c,s,{**data["rows"][0],"seed":999})
+
+def test_wheelhouse_hash_adversary(tmp_path):
+    import hashlib,json,subprocess,sys
+    from pathlib import Path
+    p=tmp_path/"package-1-py3-none-any.whl";p.write_bytes(b"fixture")
+    (tmp_path/"sha256.json").write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest()}))
+    script=Path(__file__).resolve().parents[1]/"scripts/verify_wheelhouse.py"
+    assert subprocess.run([sys.executable,str(script),str(tmp_path)],capture_output=True).returncode==0
+    p.write_bytes(b"damaged")
+    assert subprocess.run([sys.executable,str(script),str(tmp_path)],capture_output=True).returncode!=0
+
+def test_full_sweep_exports_and_ambiguous_cli(tmp_path,capsys):
+    import csv,json
+    from aetherquantum import Project,save_project
+    from aetherquantum.cli import main
+    c=load_experiment("bloch").circuit
+    project=tmp_path/"multi.aqproj";save_project(Project((c,Circuit.empty(1))),project)
+    assert main(["estimate",str(project)])==2
+    capsys.readouterr()
+    out=tmp_path/"sweep"
+    assert main(["sweep",str(project),"--circuit",c.id,"--param","theta","--start","0","--stop","1","--count","3","--observable","Z0","--out",str(out)])==0
+    rows=json.loads((out/"sweep.json").read_text())["rows"]
+    with (out/"sweep.csv").open(newline="",encoding="utf-8") as stream:csvrows=list(csv.DictReader(stream))
+    with np.load(out/"sweep.npz",allow_pickle=False) as arrays:
+        for i,row in enumerate(rows):
+            assert arrays["seed"][i]==row["seed"] and arrays["run_hash"][i]==row["run_hash"]
+            assert float(csvrows[i]["estimate"])==row["estimate"]==arrays["estimate"][i]
