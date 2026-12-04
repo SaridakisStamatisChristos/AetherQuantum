@@ -16,9 +16,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Direct pins and actual wheelhouse lock generation; full transitive inventory and matrix require inspection."
   },
@@ -39,9 +44,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Schema/asset roundtrip and fault tests; migration and full malformed fixture corpus incomplete."
   },
@@ -62,9 +72,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Matrix registry and inverse; ordered oracle tests; controlled-phase adversarial coverage not exhaustive."
   },
@@ -85,9 +100,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Preflight caps and allocation spy; measured peak-buffer qualification remains open."
   },
@@ -108,9 +128,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Seeded independent enumeration and evidence ledger; full mutation qualification open."
   },
@@ -131,9 +156,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Exact complex128 statevector and randomized oracle; full allocation instrumentation still open."
   },
@@ -154,9 +184,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Local Qiskit/Cirq cross-checks; custom differential adversaries not exhaustive."
   },
@@ -177,9 +212,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Seeded terminal sampling, exact readout and ordered marginal; full statistical adversarial corpus open."
   },
@@ -200,9 +240,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Measurement/reset/conditions and teleportation; full branch/reset adversarial coverage open."
   },
@@ -223,11 +268,16 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Worker and branch replay; bounded checkpoint acceleration and quantified responsiveness not closed."
+    "closure_note": "Worker and branch replay; bounded checkpoint acceleration and quantified responsiveness not closed. Closure: Bounded checkpoint cache and suffix resume, trajectory exact hits/replay, worker regression tests. New revision verification pending."
   },
   {
     "id": "C1",
@@ -246,9 +296,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Density engine and 100 ideal comparisons; exhaustive validation pending."
   },
@@ -269,11 +324,16 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Standard channels and 50 random noisy comparisons; endpoint and noncommutation corpus incomplete."
+    "closure_note": "Standard channels and 50 random noisy comparisons; endpoint and noncommutation corpus incomplete. Closure: Channel endpoint and noncommutation adversaries. New revision verification pending."
   },
   {
     "id": "C3",
@@ -292,9 +352,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Ordered reductions, Bloch, entropy and 100 independent reduction cases; full edge corpus open."
   },
@@ -315,11 +380,16 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Pauli expectation, variance, fidelity and trace distance; randomized independent observable tests incomplete."
+    "closure_note": "Pauli expectation, variance, fidelity and trace distance; randomized independent observable tests incomplete. Closure: 100 independent random Pauli matrix comparisons. New revision verification pending."
   },
   {
     "id": "C5",
@@ -338,9 +408,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Cross-backend validation and top-k, state semantics; all scientific model metadata not closed."
   },
@@ -361,9 +436,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Editable experiments with analytic fixtures; all CLI workflows not yet qualified."
   },
@@ -384,9 +464,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "DFT and inverse, phase estimation fixtures; exact gate acceptance requires final matrix."
   },
@@ -407,9 +492,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Grover, DJ and BV circuits with analytic fixtures; full edge corpus remains open."
   },
@@ -430,9 +520,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "All four teleportation branches on 12 states and selected branches; negative mutation and noise sweep coverage open."
   },
@@ -453,9 +548,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "16 templates, exact and sampled sweeps; full export and failure adversaries open."
   },
@@ -476,9 +576,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Qt ordered editor and undo/redo; native desktop interaction and 8-wire/1000-gate acceptance open."
   },
@@ -499,9 +604,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Live scientific plots and linked snapshots; scene geometry and numeric renderer parity not fully verified."
   },
@@ -522,9 +632,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Bloch, pair correlations, Schmidt spectrum and density; native visual and tooltip acceptance open."
   },
@@ -545,9 +660,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "Experiment controls, selected branches, sweep point and playback; latency target and replay stress open."
   },
@@ -568,11 +688,16 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Qt labels and shortcuts, save and shutdown; recent/recovery, high DPI and 100-cycle native tests not complete."
+    "closure_note": "Qt labels and shortcuts, save and shutdown; recent/recovery, high DPI and 100-cycle native tests not complete. Closure: Recovery store, recent projects, atomic failure regression; native acceptance remains. New revision verification pending."
   },
   {
     "id": "F1",
@@ -591,9 +716,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "CLI, SDK and examples; all commands/platform and exit-code adversaries need full qualification."
   },
@@ -614,9 +744,14 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
     "closure_note": "SVG/PNG/MP4 encoder, data/SRT/frame mapping; real smoke and full visual acceptance pending."
   },
@@ -637,11 +772,16 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Restricted QASM and local exchange; full peer interoperability and all envelope variants open."
+    "closure_note": "Restricted QASM and local exchange; full peer interoperability and all envelope variants open. Closure: 30 multiregister QASM tests, state/density/counts envelopes, source digest validation; real peer integration deferred. New revision verification pending."
   },
   {
     "id": "F4",
@@ -660,11 +800,16 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Both installation scripts, hashed wheelhouse and dependency inventory generation; observed platform release qualification pending."
+    "closure_note": "Both installation scripts, hashed wheelhouse and dependency inventory generation; observed platform release qualification pending. Closure: Actual notice file extraction and encoder license inventory; owner license/distribution review open. New revision verification pending."
   },
   {
     "id": "F5",
@@ -683,11 +828,16 @@
       {
         "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
         "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
       }
     ],
-    "status": "OPEN",
+    "status": "PARTIAL",
     "implementation_status": "IMPLEMENTED_SLICE",
-    "closure_note": "Cross-platform CI defined; no release claim while hard gates remain open."
+    "closure_note": "Cross-platform CI defined; no release claim while hard gates remain open. Closure: Reference host benchmark harness and explicit mutation falsifiers; physical host evidence and exact revision matrix pending. New revision verification pending."
   },
   {
     "id": "G1",

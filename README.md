@@ -1,8 +1,33 @@
+<p align="center"><img src="docs/images/quantum-banner.svg" alt="AetherQuantum — local quantum information laboratory" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/workflows/scoped.yml"><img src="https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/workflows/scoped.yml/badge.svg?branch=feature%2Fa-f-initial-release" alt="Scoped verification"></a>
+  <a href="https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/workflows/release.yml"><img src="https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/workflows/release.yml/badge.svg?branch=feature%2Fa-f-initial-release" alt="Release qualification"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB" alt="Python 3.11 and 3.12">
+  <img src="https://img.shields.io/badge/Runtime-offline%20CPU-147D79" alt="Offline CPU">
+</p>
+
 # AetherQuantum
 
 **Local quantum computing and quantum-information laboratory • CPU first • Offline by design**
 
 Development candidate for the Aether scientific workstation ecosystem. The shared NumPy complex128 kernel is the foundation of the desktop, CLI and Python SDK. Qiskit is used locally for independent unitary execution and restricted QASM 2 interoperability. No credentials, hardware quantum service, GPU or Blender are required.
+
+## A scientific workbench, not a hardware service
+
+| Workbench | Capabilities |
+|---|---|
+| Circuit editor | Ordered operands, parameter editing, measurement, reset, classical conditions, undo/redo |
+| Simulation | Exact complex128 statevector, terminal shots, seeded trajectory, density and Kraus channels |
+| Analysis | Reduced density, Bloch vectors, Pauli correlations, Schmidt spectrum, entropy, fidelity |
+| Experiments | 16 editable templates, exact and sampled sweeps, confidence intervals |
+| Timeline | Bounded checkpoints, deterministic replay, stale-result fencing and cancellation |
+| Files | Atomic project saves, separate recovery copies, hashed results and local exchange |
+| Exports | SVG, PNG, MP4 with frame mapping and SRT, CSV, NPZ, JSON, restricted QASM 2 |
+
+<p align="center"><img src="docs/images/bell-laboratory.svg" alt="Analytic Bell circuit, exact distribution and reduced-state reference" width="100%"></p>
+
+*Analytic reference illustration; not a simulated screenshot.* Actual rendered desktop screenshots, exported Bell media, logs and benchmark smoke are available from the [qualification artifacts](https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958).
 
 ## Architecture
 
@@ -95,3 +120,22 @@ The complete [master handoff](docs/AetherQuantum-Master-Implementation-Handoff.m
 On Ubuntu install the CPU desktop runtime libraries (including `libegl1`, `libgl1`, `libxcb-cursor0`, `libxkbcommon-x11-0`, `libdbus-1-3`, `libfontconfig1`) using the system package manager. These runtime libraries do not require a GPU. Install FFmpeg separately for video.
 
 Prepare an offline bundle on the target OS and Python minor version with `python scripts/prepare_wheelhouse.py wheelhouse --profile studio` (or `--profile headless`). The installer verifies wheel hashes and platform/profile, and pip enforces the generated `requirements.lock` using `--no-index --require-hashes`. The bundle is machine-specific, not a universal lockfile. Verification dependencies are optional in a `verify` bundle. Distribution remains subject to the project license and third-party notice review.
+
+## Local exchange and recovery
+
+```bash
+aetherquantum exchange export outputs/bell/manifest.json --kind counts --out outputs/bell-exchange
+aetherquantum exchange validate outputs/bell-exchange/exchange.json
+```
+
+The local versioned envelope supports statevectors, density matrices and shot counts. Unknown major versions, malformed metadata, invalid axes and mismatched hashes are rejected. Live sibling-project integration is G–L scope, not asserted here. Project → Recover unsaved work opens a separate copy; save it under a new path. Original files are not overwritten by autosave. Recovery assets remain available for explicit cleanup. Checkpoints use a bounded in-memory cache, with nearest-state suffix execution for the NumPy pure and density paths; trajectory snapshots retain stable indexed branch semantics and replay from the beginning on misses.
+
+## Verification and release policy
+
+Baseline [run 47367220958](https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958) passed Windows and Ubuntu, Python 3.11 and 3.12: 60 tests per lane, hashed offline wheel installs, real media and GUI smoke. Closure changes require fresh CI. See [reference hardware procedure](docs/reference-hardware-qualification.md), [closure status](docs/closure-campaign.md), and [license notices](THIRD_PARTY_NOTICES.md). Native-display latency and physical hardware results are not inferred from hosted CI.
+
+## Development roadmap
+
+<p align="center"><img src="docs/images/campaign-roadmap.svg" alt="All twelve A through L campaigns, five subcampaigns each" width="100%"></p>
+
+The [original master specification](docs/AetherQuantum-Master-Implementation-Handoff.md) is immutable and includes every A1–L5 contract. G–L are not initial release claims. The [future development entry point](docs/advanced-development.md) identifies the exact preserved source and expansion order.

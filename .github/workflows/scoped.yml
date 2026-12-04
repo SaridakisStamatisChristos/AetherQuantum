@@ -3,6 +3,9 @@ on:
   push:
     branches: ['feature/**']
   pull_request:
+concurrency:
+  group: scoped-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -15,7 +18,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -e ".[verify]"
       - run: python -m pip check
-      - run: python -m pytest -q tests/test_reference.py tests/test_adapters.py tests/test_algorithms.py tests/test_interop.py tests/test_project_assets.py tests/test_cli.py tests/test_exchange.py tests/test_closure.py tests/test_assurance.py tests/test_checkpoints.py tests/test_recovery_adversarial.py tests/test_mutation_contracts.py
+      - run: python -m pytest -q tests/test_reference.py tests/test_adapters.py tests/test_algorithms.py tests/test_interop.py tests/test_project_assets.py tests/test_cli.py tests/test_exchange.py tests/test_closure.py tests/test_assurance.py tests/test_checkpoints.py tests/test_recovery_adversarial.py tests/test_mutation_contracts.py tests/test_roadmap_preservation.py
   desktop:
     runs-on: ubuntu-24.04
     env:

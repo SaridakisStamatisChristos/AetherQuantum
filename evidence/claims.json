@@ -29,6 +29,24 @@
       "id": "distribution",
       "status": "BLOCKED",
       "claim": "Repository license not selected; third-party legal review pending"
+    },
+    {
+      "id": "green-baseline-26d0448",
+      "status": "OBSERVED",
+      "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+      "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+      "observed": "4/4 OS/Python jobs successful; 60 tests per job, offline wheelhouse, smoke, benchmark and artifact uploads"
+    },
+    {
+      "id": "closure-candidate",
+      "status": "UNVERIFIED",
+      "revision": "b13c2a6a99f40b3958a27e90fa210f38058d373c",
+      "claim": "Closure changes committed; exact revised qualification pending"
+    },
+    {
+      "id": "reference-physical-host",
+      "status": "UNVERIFIED",
+      "claim": "Owner-run measurement harness implemented; physical machine inaccessible"
     }
   ]
 }
