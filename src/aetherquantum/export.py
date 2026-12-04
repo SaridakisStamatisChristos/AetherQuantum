@@ -43,6 +43,7 @@ def write_run(c,result,path):
         manifest=dict(result.manifest)
         manifest["artifacts"]={p.relative_to(root).as_posix():{"sha256":hash_file(p),"bytes":p.stat().st_size} for p in root.rglob("*") if p.is_file()}
         manifest["trace"]=result.trace
+        manifest["classical_record"]=result.classical_record
         (root/"manifest.json").write_bytes(canonical(manifest))
         os.replace(root,path)
     return path/"manifest.json"
@@ -53,6 +54,7 @@ def load_run(path):
     from types import MappingProxyType
     import zipfile
     path=Path(path); root=path.parent
+    if path.is_symlink():raise ValidationError("run manifest symlink")
     def read_json(p,cap=32*1024**2):
         with p.open("rb") as f: data=f.read(cap+1)
         if len(data)>cap: raise ResourceLimit("JSON artifact too large")
@@ -88,7 +90,9 @@ def load_run(path):
     with np.load(root/"arrays.npz",allow_pickle=False) as z:
         a={k:z[k] for k in z.files}
     if "statevector" in a: checked_state(a["statevector"])
-    if "density" in a: checked_density(a["density"])
+    if "density" in a:
+        checked_density(a["density"])
+        if np.linalg.eigvalsh(a["density"])[0]<-1e-10:raise ValidationError("nonpositive density")
     p=a.get("probabilities")
     if p is not None and (not np.isfinite(p).all() or p.min()<0 or abs(p.sum()-1)>1e-10): raise ValidationError("invalid probability artifact")
     counts=read_json(root/"counts.json")
@@ -100,7 +104,17 @@ def load_run(path):
     if p is not None:
         state=a.get("statevector",a.get("density"))
         if state is None or not np.allclose(p,probabilities(state),rtol=0,atol=1e-10):raise ValidationError("probabilities inconsistent with state")
-    r=RunResult(d["mode"],d["semantics"],readonly(a.get("statevector")),readonly(a.get("density")),readonly(p),MappingProxyType(counts),d["classical_width"],None,tuple(d.get("trace",[])),MappingProxyType(d))
+    mode=d.get("mode")
+    expected={"statevector":{"statevector","probabilities"},"terminal_shots":{"statevector","probabilities"},"trajectory":{"statevector"},"density":{"density","probabilities"}}
+    if mode not in expected or set(a)!=expected[mode] or set(d.get("array_hashes",{}))!=set(a):raise ValidationError("mode/payload mismatch")
+    if mode in ("statevector","density") and counts:raise ValidationError("unexpected sampled counts")
+    scientific={k:v for k,v in d.items() if k not in ("scientific_hash","duration_seconds","artifacts","trace","classical_record")}
+    digest=hashlib.sha256(canonical(scientific))
+    for k in ("statevector","density","probabilities"):
+        if k in a:digest.update(a[k].astype(a[k].dtype.newbyteorder("<"),copy=False).tobytes())
+    digest.update(canonical(counts))
+    if digest.hexdigest()!=d.get("scientific_hash"):raise ValidationError("scientific manifest hash mismatch")
+    r=RunResult(d["mode"],d["semantics"],readonly(a.get("statevector")),readonly(a.get("density")),readonly(p),MappingProxyType(counts),d["classical_width"],d.get("classical_record"),tuple(tuple(x) for x in d.get("trace",[])),MappingProxyType(d))
     return c,r
 
 def export_result(result,path,format):

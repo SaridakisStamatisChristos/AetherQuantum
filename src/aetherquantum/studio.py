@@ -16,6 +16,7 @@ from .render import figure,save_figure
 from .export import write_run
 from .errors import QuantumError, ValidationError
 from .reference import simulate
+from .recovery import RecoveryStore
 from .qasm2 import compile_qasm2,export_qasm2
 
 class Studio(W.QMainWindow):
@@ -25,11 +26,12 @@ class Studio(W.QMainWindow):
         self.resize(1280,800)
         self.project=project or Project((Circuit.empty(2,2),))
         self.circuit=self.project.circuits[0]
-        self.path=None;self.result=None;self.undo=[];self.redo=[];self.dirty=False
+        self.path=None;self.recovery=RecoveryStore(Path(QtCore.QStandardPaths.writableLocation(QtCore.QStandardPaths.StandardLocation.AppLocalDataLocation))/ 'recovery');self.result=None;self.undo=[];self.redo=[];self.dirty=False
         self.session=WorkerSession();self.boundary=0;self.dark=True
         self.canvas=None;self.nav=None;self.playing=False;self.request_boundary=0
         self._build()
         self._refresh()
+        self.recovery_timer=QtCore.QTimer(self);self.recovery_timer.setSingleShot(True);self.recovery_timer.timeout.connect(self.autosave)
         self.timer=QtCore.QTimer(self);self.timer.timeout.connect(self.poll);self.timer.start(35)
         self.statusBar().showMessage("Local CPU • edit a circuit or choose an experiment")
 
@@ -42,6 +44,7 @@ class Studio(W.QMainWindow):
     def _spin(self,lo,hi,value,name):
         x=W.QSpinBox();x.setRange(lo,hi);x.setValue(value);x.setAccessibleName(name);return x
     def _build(self):
+        menu=self.menuBar().addMenu('Project');menu.addAction('Recent projects',self.open_recent);menu.addAction('Recover unsaved work',self.recover_project)
         root=W.QWidget();self.setCentralWidget(root);main=W.QVBoxLayout(root)
         tb=W.QHBoxLayout();main.addLayout(tb)
         for label,fn in [("New",self.new),("Open",self.open),("Save",self.save),("Undo",self.undo_edit),("Redo",self.redo_edit),("Run",self.run),("Stop",self.stop),("Back",lambda:self.step(-1)),("Step",lambda:self.step(1)),("Play",self.play),("Pause",self.pause),("Export",self.export)]:
@@ -110,6 +113,37 @@ class Studio(W.QMainWindow):
         for w in (self.mode,self.backend):w.currentIndexChanged.connect(self.invalidate_result)
         self.branch.editingFinished.connect(self.invalidate_result);self.implicit.toggled.connect(self.invalidate_result);self.seed.editingFinished.connect(self.invalidate_result);self.shots.valueChanged.connect(self.invalidate_result);self.bindings.editingFinished.connect(self.invalidate_result)
 
+    def current_project(self):
+        return replace(self.project,circuits=(self.circuit,)+self.project.circuits[1:])
+    def autosave(self):
+        if self.dirty:
+            try:self.recovery.save(self.current_project())
+            except (QuantumError,OSError,ValueError) as e:self.statusBar().showMessage("Recovery save failed: "+str(e))
+    def schedule_recovery(self):
+        self.recovery_timer.start(500)
+    def recover_project(self):
+        if not self.confirm_discard():return
+        try:
+            paths=self.recovery.list()
+            if not paths:self.statusBar().showMessage("No recovery snapshots");return
+            selected,ok=W.QInputDialog.getItem(self,"Recover unsaved work","Recovery manifest",[str(p) for p in paths],0,False)
+            if ok:
+                project=self.recovery.recover(Path(selected));self.install_project(project);self.path=None;self.dirty=True;self.schedule_recovery()
+                self.statusBar().showMessage("Recovered copy • Save As to a new file")
+        except (QuantumError,OSError,ValueError) as e:self.error(e)
+    def remember_recent(self,path):
+        settings=QtCore.QSettings("AetherQuantum","Studio")
+        old=settings.value("recent",[],type=list)
+        paths=[str(path)]+[p for p in old if isinstance(p,str) and p!=str(path)]
+        settings.setValue("recent",paths[:10])
+    def open_recent(self):
+        if not self.confirm_discard():return
+        paths=[p for p in QtCore.QSettings("AetherQuantum","Studio").value("recent",[],type=list) if isinstance(p,str) and Path(p).is_file()][:10]
+        if not paths:self.statusBar().showMessage("No recent projects");return
+        selected,ok=W.QInputDialog.getItem(self,"Recent projects","Project",paths,0,False)
+        if ok:
+            try:self.install_project(load_project(selected));self.path=selected;self.remember_recent(selected)
+            except (QuantumError,OSError,ValueError) as e:self.error(e)
     def error(self,e):
         self.statusBar().showMessage(str(e));W.QMessageBox.warning(self,"AetherQuantum",str(e))
     def invalidate_result(self,*_):
@@ -120,7 +154,7 @@ class Studio(W.QMainWindow):
         validate_circuit(c)
         self.undo.append(self.circuit);self.redo.clear()
         if len(self.undo)>100:self.undo.pop(0)
-        self.circuit=c;self.dirty=True;self.invalidate_result();self._refresh()
+        self.circuit=c;self.dirty=True;self.invalidate_result();self._refresh();self.schedule_recovery()
     def _refresh(self):
         self.qwidth.setValue(self.circuit.qubits);self.cwidth.setValue(self.circuit.classical_bits)
         self.name.setText(self.circuit.name);self.qubit.setMaximum(self.circuit.qubits-1);self.wire.setMaximum(self.circuit.qubits-1)
@@ -164,21 +198,21 @@ class Studio(W.QMainWindow):
         except (QuantumError,ValueError,TypeError) as e:self.error(e)
     def undo_edit(self):
         if self.undo:
-            self.redo.append(self.circuit);self.circuit=self.undo.pop();self.dirty=True;self.invalidate_result();self._refresh()
+            self.redo.append(self.circuit);self.circuit=self.undo.pop();self.dirty=True;self.invalidate_result();self._refresh();self.schedule_recovery()
     def redo_edit(self):
         if self.redo:
-            self.undo.append(self.circuit);self.circuit=self.redo.pop();self.dirty=True;self.invalidate_result();self._refresh()
+            self.undo.append(self.circuit);self.circuit=self.redo.pop();self.dirty=True;self.invalidate_result();self._refresh();self.schedule_recovery()
     def confirm_discard(self):
         return not self.dirty or W.QMessageBox.question(self,"Unsaved project","Discard unsaved edits?",W.QMessageBox.StandardButton.Yes|W.QMessageBox.StandardButton.No)==W.QMessageBox.StandardButton.Yes
     def install_project(self,p):
-        self.project=p;self.circuit=p.circuits[0];self.bindings.setText("");self.branch.setText("");self.implicit.setChecked(False);self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh()
+        self.recovery_timer.stop();self.project=p;self.circuit=p.circuits[0];self.bindings.setText("");self.branch.setText("");self.implicit.setChecked(False);self.undo.clear();self.redo.clear();self.boundary=0;self.dirty=False;self.invalidate_result();self._refresh()
     def new(self):
         if self.confirm_discard():self.install_project(Project((Circuit.empty(2,2),)));self.path=None
     def open(self):
         if not self.confirm_discard():return
         p,_=W.QFileDialog.getOpenFileName(self,"Open project","","AetherQuantum (*.aqproj)")
         if not p:return
-        try:self.install_project(load_project(p));self.path=p
+        try:self.install_project(load_project(p));self.path=p;self.remember_recent(p)
         except (QuantumError,ValueError) as e:self.error(e)
     def save(self):
         p=self.path
@@ -189,7 +223,7 @@ class Studio(W.QMainWindow):
                 cs=(self.circuit,)+self.project.circuits[1:]
             else:cs=(self.circuit,)
             self.project=replace(self.project,circuits=cs)
-            save_project(self.project,p);self.path=p;self.dirty=False;self.statusBar().showMessage("Project saved")
+            save_project(self.project,p);self.path=p;self.dirty=False;self.recovery_timer.stop();self.remember_recent(p);self.recovery.discard(self.project.project_id);self.statusBar().showMessage("Project saved")
         except (QuantumError,ValueError) as e:self.error(e)
     def load_template(self):
         if not self.confirm_discard():return
@@ -287,7 +321,7 @@ class Studio(W.QMainWindow):
         except (QuantumError,OSError,ValueError) as e:self.error(e)
     def closeEvent(self,event):
         if not self.confirm_discard():event.ignore();return
-        self.timer.stop();self.session.close();event.accept()
+        self.recovery_timer.stop();self.autosave();self.timer.stop();self.session.close();event.accept()
 
 def main(path=None):
     app=W.QApplication.instance() or W.QApplication(sys.argv[:1])
