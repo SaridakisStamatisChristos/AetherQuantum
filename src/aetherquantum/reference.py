@@ -1,9 +1,10 @@
 """CPU exact reference execution with explicit readout and ensemble semantics."""
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from time import perf_counter
 import hashlib, platform, sys
+from importlib.metadata import version,PackageNotFoundError
 import numpy as np
 from .admission import RunSpec, estimate
 from .errors import ValidationError, NumericalError, Cancelled, UnsupportedOperation, DependencyUnavailable, ResourceLimit
@@ -192,6 +193,7 @@ class RunResult:
 
 def simulate(c,s=None,*,cancel=None,progress=None):
     s=s or RunSpec()
+    s=replace(s,bindings=dict(s.bindings))
     started=perf_counter(); est=estimate(c,s); mode=est.effective_mode
     ops=c.operations[:s.boundary]; check_cancel(cancel)
     a=None; rho=None; p=None; counts={}; trace=(); reg=None
@@ -242,7 +244,10 @@ def simulate(c,s=None,*,cancel=None,progress=None):
               "semantics":semantics,"boundary":len(ops),"classical_width":width,
               "measurement_map":mapping,"implicit_all":s.implicit_all,"approximation":"none_intentional",
               "numpy":np.__version__,"python":platform.python_version(),"platform":platform.platform(),
-              "estimate":{"peak_bytes":est.peak_bytes,"work":est.work},"status":"complete"}
+              "estimate":{"peak_bytes":est.peak_bytes,"work":est.work},"status":"complete",
+              "diagnostics":{"norm":None if a is None else float(np.vdot(a,a).real),"trace":None if rho is None else float(np.trace(rho).real),"probability_sum":None if p is None else float(p.sum())},
+              "backend_version":np.__version__ if s.backend=="reference_cpu" else version("qiskit")}
+    manifest["array_hashes"]={name:hashlib.sha256(arr.astype(arr.dtype.newbyteorder("<"),copy=False).tobytes()).hexdigest() for name,arr in (("statevector",a),("density",rho),("probabilities",p)) if arr is not None}
     digest=hashlib.sha256(canonical(manifest))
     for arr in (a,rho,p):
         if arr is not None: digest.update(arr.astype(arr.dtype.newbyteorder("<"),copy=False).tobytes())

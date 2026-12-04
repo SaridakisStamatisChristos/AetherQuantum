@@ -3,7 +3,7 @@ import csv, json, hashlib, os, tempfile
 from pathlib import Path
 import numpy as np
 from .errors import StorageError, ValidationError, ResourceLimit
-from .project import canonical,circuit_dict,from_dict
+from .project import canonical,circuit_dict,from_dict,simulation_hash
 from .assets import writer,loader
 
 def hash_file(path):
@@ -14,6 +14,7 @@ def hash_file(path):
 
 def write_run(c,result,path):
     path=Path(path)
+    if result.manifest.get("status")!="complete" or result.manifest.get("circuit_hash")!=simulation_hash(c):raise ValidationError("run export requires a complete matching result, not a replay snapshot")
     if path.exists(): raise StorageError("output directory exists")
     path.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as d:
@@ -31,6 +32,14 @@ def write_run(c,result,path):
             with (root/"probabilities.csv").open("w",newline="",encoding="utf-8") as f:
                 w=csv.writer(f);w.writerow(["basis","probability"])
                 w.writerows((format(i,f"0{c.qubits}b"),format(p,".17g")) for i,p in enumerate(result.probabilities))
+        if result.statevector is not None and len(result.statevector)<=65536:
+            with (root/"amplitudes.csv").open("w",newline="",encoding="utf-8") as f:
+                w=csv.writer(f);w.writerow(["basis","real","imag","probability"])
+                w.writerows((format(i,f"0{c.qubits}b"),format_float(a.real),format_float(a.imag),format_float(abs(a)**2)) for i,a in enumerate(result.statevector))
+        if result.density is not None and len(result.density)<=64:
+            with (root/"density.csv").open("w",newline="",encoding="utf-8") as f:
+                w=csv.writer(f);w.writerow(["row","column","real","imag"])
+                w.writerows((i,j,format_float(a.real),format_float(a.imag)) for (i,j),a in np.ndenumerate(result.density))
         manifest=dict(result.manifest)
         manifest["artifacts"]={p.relative_to(root).as_posix():{"sha256":hash_file(p),"bytes":p.stat().st_size} for p in root.rglob("*") if p.is_file()}
         manifest["trace"]=result.trace
@@ -50,12 +59,17 @@ def load_run(path):
         return json.loads(data,object_pairs_hook=strict_object,parse_constant=reject_constant)
     d=read_json(path)
     if d.get("schema_version")!=1 or d.get("status")!="complete": raise ValidationError("invalid run manifest")
-    for name in ("arrays.npz","circuit.json","counts.json"):
-        if name not in d.get("artifacts",{}): raise ValidationError("artifact missing")
-        p=root/name; m=d["artifacts"][name]
+    artifacts=d.get("artifacts",{})
+    if not isinstance(artifacts,dict) or not {"arrays.npz","circuit.json","counts.json"}<=set(artifacts):raise ValidationError("artifact missing")
+    for name,m in artifacts.items():
+        rel=Path(name)
+        if rel.is_absolute() or ".." in rel.parts or "\\" in name or ":" in name or len(rel.parts)>2:raise ValidationError("unsafe artifact path")
+        p=root/rel
+        if len(rel.parts)>1 and (root/rel.parts[0]).is_symlink():raise ValidationError("symlink artifact directory")
         if p.is_symlink() or not p.is_file() or p.stat().st_size>512*1024**2 or p.stat().st_size!=m["bytes"] or hash_file(p)!=m["sha256"]:
             raise ValidationError("artifact integrity failure: "+name)
     c=from_dict(read_json(root/"circuit.json"),loader(root/"circuit.assets"))
+    if simulation_hash(c)!=d.get("circuit_hash"):raise ValidationError("circuit hash mismatch")
     with zipfile.ZipFile(root/"arrays.npz") as z:
         names=z.namelist()
         if len(names)!=len(set(names)) or set(names)-{"statevector.npy","density.npy","probabilities.npy"} or sum(x.file_size for x in z.infolist())>512*1024**2:
@@ -78,7 +92,14 @@ def load_run(path):
     p=a.get("probabilities")
     if p is not None and (not np.isfinite(p).all() or p.min()<0 or abs(p.sum()-1)>1e-10): raise ValidationError("invalid probability artifact")
     counts=read_json(root/"counts.json")
+    width=d.get("classical_width")
+    if type(width) is not int or not 0<=width<=64 or not isinstance(counts,dict) or any(len(k)!=width or set(k)-{"0","1"} or type(v) is not int or v<1 for k,v in counts.items()):raise ValidationError("invalid classical counts")
     if sum(counts.values())!=d["shots"]: raise ValidationError("count total mismatch")
+    for name,arr in a.items():
+        if d.get("array_hashes",{}).get(name)!=hashlib.sha256(arr.astype(arr.dtype.newbyteorder("<"),copy=False).tobytes()).hexdigest():raise ValidationError("scientific array hash mismatch")
+    if p is not None:
+        state=a.get("statevector",a.get("density"))
+        if state is None or not np.allclose(p,probabilities(state),rtol=0,atol=1e-10):raise ValidationError("probabilities inconsistent with state")
     r=RunResult(d["mode"],d["semantics"],readonly(a.get("statevector")),readonly(a.get("density")),readonly(p),MappingProxyType(counts),d["classical_width"],None,tuple(d.get("trace",[])),MappingProxyType(d))
     return c,r
 

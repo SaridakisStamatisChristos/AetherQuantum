@@ -90,6 +90,22 @@ class Circuit:
             raise ValidationError("custom matrix must be 2x2 or 4x4")
         mat = None if matrix is None else tuple(tuple(complex(v) for v in row) for row in matrix)
         return self.append(Operation("gate",tuple(qubits),name,tuple(params),condition=condition,matrix=mat))
+    def inverse(self, bindings=None):
+        """Inverse unitary sequence; resolve parameters explicitly, retain phase."""
+        if any(o.kind not in ("gate","barrier") or o.condition is not None for o in self.operations):
+            raise ValidationError("inverse requires unconditional unitary circuit")
+        ops=[]
+        for o in reversed(self.operations):
+            p=resolve(self,o,bindings)
+            name=o.gate
+            matrix=o.matrix
+            if o.kind=="gate":
+                if name in ("s","sdg","t","tdg"): name={"s":"sdg","sdg":"s","t":"tdg","tdg":"t"}[name]
+                elif name in ("rx","ry","rz","p","cp"): p=(-p[0],)
+                elif name=="u": p=(-p[0],-p[2],-p[1])
+                elif name=="custom": matrix=tuple(tuple(v.conjugate() for v in col) for col in zip(*matrix))
+            ops.append(replace(o,gate=name,params=p,matrix=matrix,id=uid()))
+        return validate_circuit(replace(self,operations=tuple(ops),global_phase_rad=-self.global_phase_rad,initial_state=0,id=uid()))
     def h(self,q): return self.gate("h",(q,))
     def x(self,q): return self.gate("x",(q,))
     def y(self,q): return self.gate("y",(q,))

@@ -3,7 +3,7 @@ from .model import validate_circuit, integer, resolve
 from .errors import ValidationError, ResourceLimit, UnsupportedOperation
 from .initial_states import ArrayState
 from .gates import kraus
-from .model import default_value
+from .model import ParameterDecl, number
 
 @dataclass(frozen=True)
 class RunSpec:
@@ -36,8 +36,11 @@ def estimate(c,s):
     integer(s.work_budget,1,2_000_000_000_000,"work_budget")
     if s.boundary is not None: integer(s.boundary,0,len(c.operations),"boundary")
     ops=c.operations[:s.boundary]
-    for key in s.bindings:
+    for key,value in s.bindings.items():
         if key not in dict(c.parameters): raise ValidationError("unknown binding")
+        decl=dict(c.parameters)[key]
+        if isinstance(decl,ParameterDecl):decl.resolve(value)
+        else:number(value,"binding")
     for op in ops:
         p=resolve(c,op,s.bindings)
         if op.kind=="channel":kraus(op.gate,p[0])
@@ -72,6 +75,7 @@ def estimate(c,s):
     if s.memory_budget is not None: budget=integer(s.memory_budget,1,2**40,"memory_budget")
     work=sum((1<<min(3,len(o.qubits))) * (8 if o.kind=="channel" else 1) for o in ops)
     work=max(1,work)*(d*d if mode=="density" else d)*(s.shots if mode=="trajectory" else 1)
+    if mode=="terminal_shots": work+=d*((s.shots+4095)//4096)+s.shots*max(1,sum(len(o.qubits) for o in ops if o.kind=="measure"))
     if peak>budget: raise ResourceLimit(f"estimated peak {peak} exceeds budget {budget}")
     if work>s.work_budget: raise ResourceLimit(f"estimated work {work} exceeds budget {s.work_budget}")
     return ResourceEstimate(raw,peak,work,budget,mode)
