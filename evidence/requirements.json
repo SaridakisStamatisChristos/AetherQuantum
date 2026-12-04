@@ -1,0 +1,1617 @@
+[
+  {
+    "id": "A1",
+    "requirement": "Bootstrap, dependency qualification and packaging",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "A",
+    "acceptance": "See full master handoff section A1",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Actual clean headless/verify scripts, notice evidence, network guard. d49 all lanes completed clean installs; physical Windows disconnected run open.",
+    "acceptance_evidence_paths": [
+      "tests/test_cli.py::test_headless_import",
+      "scripts/release_qualification.py"
+    ]
+  },
+  {
+    "id": "A2",
+    "requirement": "Typed circuit IR and durable project storage",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "A",
+    "acceptance": "See full master handoff section A2",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Roundtrips, asset corruption and atomic rollback covered. Additional schema-migration/version and oversized-document adversaries limited.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_twenty_project_roundtrips",
+      "tests/test_project_assets.py",
+      "tests/test_recovery_adversarial.py"
+    ]
+  },
+  {
+    "id": "A3",
+    "requirement": "Gate registry and ordered operand algebra",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "A",
+    "acceptance": "See full master handoff section A3",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Gate placement and phase/adjoint checks, custom local matrices; controlled arbitrary phase gate outside current registry.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_all_placements",
+      "tests/test_assurance.py::test_inverse_and_norm_1000_gates",
+      "tests/test_final_assurance.py::test_asymmetric_custom_matrix_adapter_and_inverse"
+    ]
+  },
+  {
+    "id": "A4",
+    "requirement": "Resource admission and numerical error policy",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "A",
+    "acceptance": "See full master handoff section A4",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Raw sizes and denial tested; physical peak-memory calibration and telemetry failure injection remain.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_admission_before_engine_allocation",
+      "tests/test_reference.py::test_adversarial_and_storage",
+      "scripts/reference_benchmark.py"
+    ]
+  },
+  {
+    "id": "A5",
+    "requirement": "Reference infrastructure and evidence ledger",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "A",
+    "acceptance": "See full master handoff section A5",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Independent placement oracle, random seeds and inverse; no formal proof or complete mutation coverage claim.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_200_random_circuits",
+      "tests/test_mutation_contracts.py::test_bit_order_mutant_is_detectable"
+    ]
+  },
+  {
+    "id": "B1",
+    "requirement": "Dense local statevector engine",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "B",
+    "acceptance": "See full master handoff section B1",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "200 circuits, 1000 gates, explicit full-operator allocation spy; native allocator high-water not proven.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_200_random_circuits",
+      "tests/test_assurance.py::test_inverse_and_norm_1000_gates",
+      "tests/test_final_assurance.py::test_no_explicit_dense_operator_allocation"
+    ]
+  },
+  {
+    "id": "B2",
+    "requirement": "Local Qiskit adapter and semantic equivalence",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "B",
+    "acceptance": "See full master handoff section B2",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 cross-backend circuits plus 12 asymmetric custom tests; Aer optional and not advertised.",
+    "acceptance_evidence_paths": [
+      "tests/test_adapters.py::test_qiskit_and_cirq_independent_order",
+      "tests/test_final_assurance.py::test_asymmetric_custom_matrix_adapter_and_inverse"
+    ]
+  },
+  {
+    "id": "B3",
+    "requirement": "Exact probabilities, marginalization and terminal sampling",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "B",
+    "acceptance": "See full master handoff section B3",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bell 8192 shots and exact terminal mapping, seeded counts and marginal order.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_bell_sampling_and_analysis",
+      "tests/test_closure.py::test_classical_readout_order_and_last_write",
+      "tests/test_final_assurance.py::test_ordered_marginal_topk_and_readout"
+    ]
+  },
+  {
+    "id": "B4",
+    "requirement": "Mid-circuit measurement, reset and classical condition",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "B",
+    "acceptance": "See full master handoff section B4",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Conditional/overwrite/reset, all four branches, cancellation and seeded replay; more cancellation stress possible.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_measure_reset_and_overwrite",
+      "tests/test_algorithms.py::test_all_teleportation_branches",
+      "tests/test_closure.py::test_branch_replay"
+    ]
+  },
+  {
+    "id": "B5",
+    "requirement": "Circuit boundary playback and cancellation",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "B",
+    "acceptance": "See full master handoff section B5",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bounded cache, suffix equality, asynchronous IPC and generation-fenced progress. Selected trajectories replay from origin on cache miss.",
+    "acceptance_evidence_paths": [
+      "tests/test_checkpoints.py",
+      "tests/test_closure.py::test_spawn_and_stale_generation",
+      "src/aetherquantum/session.py"
+    ]
+  },
+  {
+    "id": "C1",
+    "requirement": "Dense density-matrix engine",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "C",
+    "acceptance": "See full master handoff section C1",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 pure/mixed comparisons and reset fixture; density sampling optional, not implemented.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_density_and_channel_oracle",
+      "tests/test_adapters.py",
+      "tests/test_project_assets.py"
+    ]
+  },
+  {
+    "id": "C2",
+    "requirement": "Standard quantum channels and noise semantics",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "C",
+    "acceptance": "See full master handoff section C2",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Named channels and 50 full-matrix noise comparisons; custom Kraus optional, not implemented.",
+    "acceptance_evidence_paths": [
+      "tests/test_recovery_adversarial.py::test_noise_endpoints_and_noncommutation",
+      "tests/test_reference.py::test_channels",
+      "tests/test_assurance.py::test_density_and_channel_oracle"
+    ]
+  },
+  {
+    "id": "C3",
+    "requirement": "Partial trace, Bloch vectors and entropy",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "C",
+    "acceptance": "See full master handoff section C3",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 ordered reductions and pure/mixed applicability; additional degenerate spectrum cases possible.",
+    "acceptance_evidence_paths": [
+      "tests/test_assurance.py::test_ordered_reduction_independent_enumeration",
+      "tests/test_reference.py::test_mixed_entropy_not_entanglement"
+    ]
+  },
+  {
+    "id": "C4",
+    "requirement": "Pauli observables, fidelity and diagnostics",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "C",
+    "acceptance": "See full master handoff section C4",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "100 independent Pauli comparisons and analytic Bell observables.",
+    "acceptance_evidence_paths": [
+      "tests/test_recovery_adversarial.py::test_random_pauli_oracle",
+      "tests/test_reference.py::test_bell_sampling_and_analysis"
+    ]
+  },
+  {
+    "id": "C5",
+    "requirement": "Scientific analysis service and backend cross-checks",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "C",
+    "acceptance": "See full master handoff section C5",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Independent backend cross-checks, top-k residual and invalid-input boundaries; renderer has limited phase-display features.",
+    "acceptance_evidence_paths": [
+      "tests/test_adapters.py",
+      "tests/test_final_assurance.py::test_invalid_topk_distribution",
+      "tests/test_reference.py::test_mixed_entropy_not_entanglement"
+    ]
+  },
+  {
+    "id": "D1",
+    "requirement": "Foundational quantum information experiments",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "D",
+    "acceptance": "See full master handoff section D1",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Analytic experiments, CHSH, superdense, sweeps and CLI catalog; per-template saved CLI coverage not exhaustive.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_oracles_and_dense",
+      "tests/test_algorithms.py::test_catalog_and_sweep",
+      "scripts/smoke.py"
+    ]
+  },
+  {
+    "id": "D2",
+    "requirement": "QFT, inverse QFT and phase estimation",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "D",
+    "acceptance": "See full master handoff section D2",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "All basis inputs n=1..5, 50 random inverse reconstructions and phase fixtures.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_qft_dft_all_basis",
+      "tests/test_algorithms.py::test_phase_estimation"
+    ]
+  },
+  {
+    "id": "D3",
+    "requirement": "Grover, Deutsch–Jozsa and Bernstein–Vazirani",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "D",
+    "acceptance": "See full master handoff section D3",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Single/multiple marks, BV masks and DJ analytic cases.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_grover_analytic",
+      "tests/test_algorithms.py::test_oracles_and_dense",
+      "tests/test_final_assurance.py::test_multi_marked_grover"
+    ]
+  },
+  {
+    "id": "D4",
+    "requirement": "Teleportation, noise and conditional-state laboratory",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "D",
+    "acceptance": "See full master handoff section D4",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "12 inputs times four branches and missing-correction falsifier; broader channel sweep fixtures remain.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_all_teleportation_branches",
+      "tests/test_mutation_contracts.py::test_missing_correction_mutant",
+      "tests/test_reference.py::test_channels"
+    ]
+  },
+  {
+    "id": "D5",
+    "requirement": "Experiment catalog, parameter sweeps and statistics",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "D",
+    "acceptance": "See full master handoff section D5",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "16 templates, exact/sample sweeps, indexed seeds and full CSV/NPZ/JSON roundtrip; atomic sweep-output publication still limited.",
+    "acceptance_evidence_paths": [
+      "tests/test_algorithms.py::test_catalog_and_sweep",
+      "tests/test_closure.py::test_sampled_sweep_real_pauli_measurements",
+      "tests/test_final_assurance.py::test_full_sweep_exports_and_ambiguous_cli"
+    ]
+  },
+  {
+    "id": "E1",
+    "requirement": "Workspace and circuit editing",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "E",
+    "acceptance": "See full master handoff section E1",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Multi-circuit editing and linked unexecuted circuit view; full keyboard-only insertion and native manual layout acceptance remain.",
+    "acceptance_evidence_paths": [
+      "tests/test_studio.py::test_editor_bell_undo_redo_and_real_figure",
+      "tests/test_studio.py::test_multi_circuit_and_linked_scene",
+      "scripts/native_qualification.py"
+    ]
+  },
+  {
+    "id": "E2",
+    "requirement": "Linked state, probability and density visualizations",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "E",
+    "acceptance": "See full master handoff section E2",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bell boundary chart numeric bar heights; screenshot/manual density panel review remains.",
+    "acceptance_evidence_paths": [
+      "tests/test_studio.py::test_multi_circuit_and_linked_scene",
+      "src/aetherquantum/render.py",
+      "scripts/smoke.py"
+    ]
+  },
+  {
+    "id": "E3",
+    "requirement": "Bloch, correlations and entanglement studio",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "E",
+    "acceptance": "See full master handoff section E3",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Bloch/entropy numerics and CPU geometry; interactive camera/manual tooltips limited.",
+    "acceptance_evidence_paths": [
+      "tests/test_reference.py::test_channels",
+      "tests/test_reference.py::test_mixed_entropy_not_entanglement",
+      "src/aetherquantum/render.py"
+    ]
+  },
+  {
+    "id": "E4",
+    "requirement": "Experiment dashboard and timeline",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "E",
+    "acceptance": "See full master handoff section E4",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Exact sampled observation hash reconstruction and progress; physical event-loop target remains. d49 Windows hosted gap ~0.484s exceeded reference target (hosted informational).",
+    "acceptance_evidence_paths": [
+      "tests/test_closure.py::test_selected_teleportation_branch",
+      "tests/test_final_assurance.py::test_exact_and_sampled_sweep_observation_reconstruction",
+      "scripts/native_qualification.py"
+    ]
+  },
+  {
+    "id": "E5",
+    "requirement": "Usability, accessibility and desktop integration",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "E",
+    "acceptance": "See full master handoff section E5",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Windows d49 actual platform GUI at 1.5 scale and 100 lifecycle cycles passed. Linux XCB dependency repair pending final CI; physical native review not performed.",
+    "acceptance_evidence_paths": [
+      "tests/test_recovery_adversarial.py::test_recovery_atomic_failure",
+      "scripts/native_qualification.py"
+    ]
+  },
+  {
+    "id": "F1",
+    "requirement": "Public CLI, SDK and documentation parity",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "F",
+    "acceptance": "See full master handoff section F1",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "CLI/SDK parity, typed errors, all documented headless commands and exports; actual final installed-path run pending.",
+    "acceptance_evidence_paths": [
+      "tests/test_cli.py",
+      "tests/test_final_assurance.py::test_full_sweep_exports_and_ambiguous_cli",
+      "scripts/smoke.py"
+    ]
+  },
+  {
+    "id": "F2",
+    "requirement": "Scientific figures, data and MP4 production",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "F",
+    "acceptance": "See full master handoff section F2",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "180 decoded frames plus duration and representative frame extraction; physical/manual frame review and encoder-failure injection remain.",
+    "acceptance_evidence_paths": [
+      "scripts/smoke.py",
+      "tests/test_interop.py::test_integrity",
+      "src/aetherquantum/render.py"
+    ]
+  },
+  {
+    "id": "F3",
+    "requirement": "QASM 2 and Aether exchange adapters",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "F",
+    "acceptance": "See full master handoff section F3",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "30+30 circuits and three envelope kinds; real sibling peer integration explicitly deferred K3.",
+    "acceptance_evidence_paths": [
+      "tests/test_interop.py::test_qasm_roundtrip",
+      "tests/test_recovery_adversarial.py::test_multiregister_roundtrip",
+      "tests/test_exchange.py",
+      "tests/test_mutation_contracts.py"
+    ]
+  },
+  {
+    "id": "F4",
+    "requirement": "Installation, offline qualification and distribution",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "F",
+    "acceptance": "See full master handoff section F4",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "d49 actual offline installer passed all four lanes; both Windows native/GUI passed, Ubuntu isolated-network smoke passed. MIT source license selected; bundled redistribution not approved.",
+    "acceptance_evidence_paths": [
+      "scripts/release_qualification.py",
+      "tests/test_final_assurance.py::test_wheelhouse_hash_adversary",
+      "scripts/qualification.py"
+    ]
+  },
+  {
+    "id": "F5",
+    "requirement": "Initial release integration and independent assurance",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "initial release",
+    "owner": "F",
+    "acceptance": "See full master handoff section F5",
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      },
+      {
+        "revision": "26d0448b442c47e193b6c8e1e547abd239c3efc6",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47367220958",
+        "scope": "Four passing qualification lanes, 60 tests each, offscreen and media smoke; not exhaustive per-gate proof"
+      },
+      {
+        "revision": "39332de5cb194f5c0624a214b97ed0cf422e928a",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47369580676",
+        "scope": "4/4 green; 84 tests per lane; offline wheelhouse, smoke, media and inventories"
+      },
+      {
+        "revision": "b7cbd46e248fa8833d7a8bd3785c2ddd153113b8",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47411257394",
+        "scope": "91 numerical tests and 2 desktop tests passed; not full platform qualification"
+      }
+    ],
+    "status": "PARTIAL",
+    "implementation_status": "IMPLEMENTED_WITH_TARGETED_EVIDENCE",
+    "closure_note": "Full current-revision matrix and owner physical reference report remain open; no unconditional v1.0 claim.",
+    "acceptance_evidence_paths": [
+      "evidence/claims.json",
+      "scripts/qualify_reference.py",
+      "scripts/reference_benchmark.py",
+      "scripts/native_qualification.py"
+    ]
+  },
+  {
+    "id": "G1",
+    "requirement": "Versioned dynamic IR and safe classical expressions",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "G",
+    "acceptance": "See full master handoff section G1",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "G2",
+    "requirement": "Dynamic trajectory and classical memory semantics",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "G",
+    "acceptance": "See full master handoff section G2",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "G3",
+    "requirement": "Exact branch-ensemble density execution",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "G",
+    "acceptance": "See full master handoff section G3",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "G4",
+    "requirement": "Restricted OpenQASM 3 import/export",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "G",
+    "acceptance": "See full master handoff section G4",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "G5",
+    "requirement": "Dynamic debugging and semantic regression release",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "G",
+    "acceptance": "See full master handoff section G5",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "H1",
+    "requirement": "Hamiltonian representation and physical-time contract",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "H",
+    "acceptance": "See full master handoff section H1",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "H2",
+    "requirement": "Exact and sparse unitary dynamics",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "H",
+    "acceptance": "See full master handoff section H2",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "H3",
+    "requirement": "Product formulas and convergence diagnostics",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "H",
+    "acceptance": "See full master handoff section H3",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "H4",
+    "requirement": "Lindblad dynamics and channel trajectories",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "H",
+    "acceptance": "See full master handoff section H4",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "H5",
+    "requirement": "Open-system metrics and dynamics laboratory",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "H",
+    "acceptance": "See full master handoff section H5",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "I1",
+    "requirement": "Parameter expressions and differentiation",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "I",
+    "acceptance": "See full master handoff section I1",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "I2",
+    "requirement": "Variational eigensolver laboratory",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "I",
+    "acceptance": "See full master handoff section I2",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "I3",
+    "requirement": "Educational QAOA and optimization experiments",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "I",
+    "acceptance": "See full master handoff section I3",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "I4",
+    "requirement": "Circuit transformations and equivalence",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "I",
+    "acceptance": "See full master handoff section I4",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "I5",
+    "requirement": "Optimization and compilation comparison studio",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "I",
+    "acceptance": "See full master handoff section I5",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "J1",
+    "requirement": "Clifford admission and stabilizer backend",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "J",
+    "acceptance": "See full master handoff section J1",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "J2",
+    "requirement": "Pauli error models and repetition code",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "J",
+    "acceptance": "See full master handoff section J2",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "J3",
+    "requirement": "Small quantum codes and syndrome verification",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "J",
+    "acceptance": "See full master handoff section J3",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "J4",
+    "requirement": "Detector circuits and graphlike decoding",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "J",
+    "acceptance": "See full master handoff section J4",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "J5",
+    "requirement": "Error correction research studio",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "J",
+    "acceptance": "See full master handoff section J5",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "K1",
+    "requirement": "Matrix product state backend and exact qualification",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "K",
+    "acceptance": "See full master handoff section K1",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "K2",
+    "requirement": "Truncation, error and tensor contraction diagnostics",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "K",
+    "acceptance": "See full master handoff section K2",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "K3",
+    "requirement": "Scientific exchange and experiment composition",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "K",
+    "acceptance": "See full master handoff section K3",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "K4",
+    "requirement": "Scientific storytelling and batch rendering",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "K",
+    "acceptance": "See full master handoff section K4",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "K5",
+    "requirement": "Large-circuit workspace and portable research bundles",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "K",
+    "acceptance": "See full master handoff section K5",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "L1",
+    "requirement": "Baseline profiling and fair workload suite",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "L",
+    "acceptance": "See full master handoff section L1",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "L2",
+    "requirement": "CPU optimization and bounded parallel execution",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "L",
+    "acceptance": "See full master handoff section L2",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "L3",
+    "requirement": "Optional GPU acceleration",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "L",
+    "acceptance": "See full master handoff section L3",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "L4",
+    "requirement": "Reproducibility, fuzzing and failure recovery",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "L",
+    "acceptance": "See full master handoff section L4",
+    "evidence_refs": [],
+    "status": "OPEN"
+  },
+  {
+    "id": "L5",
+    "requirement": "Advanced integration, release and assurance",
+    "source": "Master Implementation Handoff",
+    "severity": "hard",
+    "applicability": "advanced release, deferred",
+    "owner": "L",
+    "acceptance": "See full master handoff section L5",
+    "evidence_refs": [],
+    "status": "OPEN"
+  }
+]

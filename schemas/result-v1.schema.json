@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aetherquantum.local/schemas/result-v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "circuit_hash",
+    "mode",
+    "backend",
+    "precision",
+    "seed",
+    "basis_order",
+    "status",
+    "scientific_hash",
+    "semantics",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "circuit_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mode": {
+      "enum": [
+        "statevector",
+        "terminal_shots",
+        "trajectory",
+        "density"
+      ]
+    },
+    "backend": {
+      "type": "string"
+    },
+    "precision": {
+      "const": "complex128"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "basis_order": {
+      "const": "qubit0_lsb"
+    },
+    "status": {
+      "const": "complete"
+    },
+    "scientific_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "semantics": {
+      "type": "string"
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

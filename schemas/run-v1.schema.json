@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aetherquantum.local/schemas/run-v1",
+  "type": "object",
+  "properties": {
+    "circuit_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "mode": {
+      "enum": [
+        "statevector",
+        "terminal_shots",
+        "trajectory",
+        "density"
+      ]
+    },
+    "backend": {
+      "enum": [
+        "reference_cpu",
+        "qiskit_cpu"
+      ]
+    },
+    "shots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "precision": {
+      "const": "complex128"
+    }
+  },
+  "required": [
+    "circuit_id",
+    "mode"
+  ],
+  "additionalProperties": false
+}
