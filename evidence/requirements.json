@@ -7,8 +7,20 @@
     "applicability": "initial release",
     "owner": "A",
     "acceptance": "See full master handoff section A1",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Direct pins and actual wheelhouse lock generation; full transitive inventory and matrix require inspection."
   },
   {
     "id": "A2",
@@ -18,8 +30,20 @@
     "applicability": "initial release",
     "owner": "A",
     "acceptance": "See full master handoff section A2",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Schema/asset roundtrip and fault tests; migration and full malformed fixture corpus incomplete."
   },
   {
     "id": "A3",
@@ -29,8 +53,20 @@
     "applicability": "initial release",
     "owner": "A",
     "acceptance": "See full master handoff section A3",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Matrix registry and inverse; ordered oracle tests; controlled-phase adversarial coverage not exhaustive."
   },
   {
     "id": "A4",
@@ -40,8 +76,20 @@
     "applicability": "initial release",
     "owner": "A",
     "acceptance": "See full master handoff section A4",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Preflight caps and allocation spy; measured peak-buffer qualification remains open."
   },
   {
     "id": "A5",
@@ -51,8 +99,20 @@
     "applicability": "initial release",
     "owner": "A",
     "acceptance": "See full master handoff section A5",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Seeded independent enumeration and evidence ledger; full mutation qualification open."
   },
   {
     "id": "B1",
@@ -62,8 +122,20 @@
     "applicability": "initial release",
     "owner": "B",
     "acceptance": "See full master handoff section B1",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Exact complex128 statevector and randomized oracle; full allocation instrumentation still open."
   },
   {
     "id": "B2",
@@ -73,8 +145,20 @@
     "applicability": "initial release",
     "owner": "B",
     "acceptance": "See full master handoff section B2",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Local Qiskit/Cirq cross-checks; custom differential adversaries not exhaustive."
   },
   {
     "id": "B3",
@@ -84,8 +168,20 @@
     "applicability": "initial release",
     "owner": "B",
     "acceptance": "See full master handoff section B3",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Seeded terminal sampling, exact readout and ordered marginal; full statistical adversarial corpus open."
   },
   {
     "id": "B4",
@@ -95,8 +191,20 @@
     "applicability": "initial release",
     "owner": "B",
     "acceptance": "See full master handoff section B4",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Measurement/reset/conditions and teleportation; full branch/reset adversarial coverage open."
   },
   {
     "id": "B5",
@@ -106,8 +214,20 @@
     "applicability": "initial release",
     "owner": "B",
     "acceptance": "See full master handoff section B5",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Worker and branch replay; bounded checkpoint acceleration and quantified responsiveness not closed."
   },
   {
     "id": "C1",
@@ -117,8 +237,20 @@
     "applicability": "initial release",
     "owner": "C",
     "acceptance": "See full master handoff section C1",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Density engine and 100 ideal comparisons; exhaustive validation pending."
   },
   {
     "id": "C2",
@@ -128,8 +260,20 @@
     "applicability": "initial release",
     "owner": "C",
     "acceptance": "See full master handoff section C2",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Standard channels and 50 random noisy comparisons; endpoint and noncommutation corpus incomplete."
   },
   {
     "id": "C3",
@@ -139,8 +283,20 @@
     "applicability": "initial release",
     "owner": "C",
     "acceptance": "See full master handoff section C3",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Ordered reductions, Bloch, entropy and 100 independent reduction cases; full edge corpus open."
   },
   {
     "id": "C4",
@@ -150,8 +306,20 @@
     "applicability": "initial release",
     "owner": "C",
     "acceptance": "See full master handoff section C4",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Pauli expectation, variance, fidelity and trace distance; randomized independent observable tests incomplete."
   },
   {
     "id": "C5",
@@ -161,8 +329,20 @@
     "applicability": "initial release",
     "owner": "C",
     "acceptance": "See full master handoff section C5",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Cross-backend validation and top-k, state semantics; all scientific model metadata not closed."
   },
   {
     "id": "D1",
@@ -172,8 +352,20 @@
     "applicability": "initial release",
     "owner": "D",
     "acceptance": "See full master handoff section D1",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Editable experiments with analytic fixtures; all CLI workflows not yet qualified."
   },
   {
     "id": "D2",
@@ -183,8 +375,20 @@
     "applicability": "initial release",
     "owner": "D",
     "acceptance": "See full master handoff section D2",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "DFT and inverse, phase estimation fixtures; exact gate acceptance requires final matrix."
   },
   {
     "id": "D3",
@@ -194,8 +398,20 @@
     "applicability": "initial release",
     "owner": "D",
     "acceptance": "See full master handoff section D3",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Grover, DJ and BV circuits with analytic fixtures; full edge corpus remains open."
   },
   {
     "id": "D4",
@@ -205,8 +421,20 @@
     "applicability": "initial release",
     "owner": "D",
     "acceptance": "See full master handoff section D4",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "All four teleportation branches on 12 states and selected branches; negative mutation and noise sweep coverage open."
   },
   {
     "id": "D5",
@@ -216,8 +444,20 @@
     "applicability": "initial release",
     "owner": "D",
     "acceptance": "See full master handoff section D5",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "16 templates, exact and sampled sweeps; full export and failure adversaries open."
   },
   {
     "id": "E1",
@@ -227,8 +467,20 @@
     "applicability": "initial release",
     "owner": "E",
     "acceptance": "See full master handoff section E1",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Qt ordered editor and undo/redo; native desktop interaction and 8-wire/1000-gate acceptance open."
   },
   {
     "id": "E2",
@@ -238,8 +490,20 @@
     "applicability": "initial release",
     "owner": "E",
     "acceptance": "See full master handoff section E2",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Live scientific plots and linked snapshots; scene geometry and numeric renderer parity not fully verified."
   },
   {
     "id": "E3",
@@ -249,8 +513,20 @@
     "applicability": "initial release",
     "owner": "E",
     "acceptance": "See full master handoff section E3",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Bloch, pair correlations, Schmidt spectrum and density; native visual and tooltip acceptance open."
   },
   {
     "id": "E4",
@@ -260,8 +536,20 @@
     "applicability": "initial release",
     "owner": "E",
     "acceptance": "See full master handoff section E4",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Experiment controls, selected branches, sweep point and playback; latency target and replay stress open."
   },
   {
     "id": "E5",
@@ -271,8 +559,20 @@
     "applicability": "initial release",
     "owner": "E",
     "acceptance": "See full master handoff section E5",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Qt labels and shortcuts, save and shutdown; recent/recovery, high DPI and 100-cycle native tests not complete."
   },
   {
     "id": "F1",
@@ -282,8 +582,20 @@
     "applicability": "initial release",
     "owner": "F",
     "acceptance": "See full master handoff section F1",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "CLI, SDK and examples; all commands/platform and exit-code adversaries need full qualification."
   },
   {
     "id": "F2",
@@ -293,8 +605,20 @@
     "applicability": "initial release",
     "owner": "F",
     "acceptance": "See full master handoff section F2",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "SVG/PNG/MP4 encoder, data/SRT/frame mapping; real smoke and full visual acceptance pending."
   },
   {
     "id": "F3",
@@ -304,8 +628,20 @@
     "applicability": "initial release",
     "owner": "F",
     "acceptance": "See full master handoff section F3",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Restricted QASM and local exchange; full peer interoperability and all envelope variants open."
   },
   {
     "id": "F4",
@@ -315,8 +651,20 @@
     "applicability": "initial release",
     "owner": "F",
     "acceptance": "See full master handoff section F4",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Both installation scripts, hashed wheelhouse and dependency inventory generation; observed platform release qualification pending."
   },
   {
     "id": "F5",
@@ -326,8 +674,20 @@
     "applicability": "initial release",
     "owner": "F",
     "acceptance": "See full master handoff section F5",
-    "evidence_refs": [],
-    "status": "OPEN"
+    "evidence_refs": [
+      {
+        "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+        "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+        "scope": "57 passing numerical tests observed at this revision; desktop failed missing EGL; not proof of this individual gate"
+      },
+      {
+        "revision": "f2b29c142ecab1f0bcb2539a9d3790729a9bed4a",
+        "scope": "subsequent implementation candidate; evidence pending"
+      }
+    ],
+    "status": "OPEN",
+    "implementation_status": "IMPLEMENTED_SLICE",
+    "closure_note": "Cross-platform CI defined; no release claim while hard gates remain open."
   },
   {
     "id": "G1",

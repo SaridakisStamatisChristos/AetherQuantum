@@ -18,3 +18,6 @@ for dist in sorted(md.distributions(),key=lambda d:(d.metadata.get("Name") or ""
 (root/"pip-inspect.json").write_bytes(subprocess.check_output([sys.executable,"-m","pip","inspect","--local"]))
 (root/"resolved.txt").write_bytes(subprocess.check_output([sys.executable,"-m","pip","freeze"]))
 print(f"Collected metadata for {len(packages)} installed distributions; metadata is evidence, not legal clearance.")
+
+components=[{"type":"library","name":p["name"],"version":p["version"],"purl":"pkg:pypi/"+p["name"].lower().replace("_","-")+"@"+p["version"]} for p in packages]
+(root/"sbom.cdx.json").write_text(json.dumps({"bomFormat":"CycloneDX","specVersion":"1.5","version":1,"components":components},indent=2),encoding="utf-8")

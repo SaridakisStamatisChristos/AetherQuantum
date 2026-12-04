@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "release_status": "PARTIAL_WITH_EXPLICIT_UNVERIFIED_ITEMS",
+  "claims": [
+    {
+      "id": "core-scoped",
+      "status": "OBSERVED",
+      "revision": "b630eca119e6fc8163cc17a870f09a835d66bf99",
+      "run": "https://github.com/SaridakisStamatisChristos/AetherQuantum/actions/runs/47366006229",
+      "observed": "57 passing numerical tests; desktop failed before import due to libEGL.so.1"
+    },
+    {
+      "id": "desktop-fix",
+      "status": "UNVERIFIED",
+      "revision": "63ea2d7fbcbedec008c64dbd7c5aa5b748df08c6",
+      "claim": "Ubuntu runtime packages updated; CI pending at record time"
+    },
+    {
+      "id": "release-matrix",
+      "status": "UNVERIFIED",
+      "claim": "Four target OS/Python jobs generated with wheelhouse, smoke, tests, media and metadata evidence; inspect exact candidate run"
+    },
+    {
+      "id": "native-visual",
+      "status": "UNVERIFIED",
+      "claim": "Native physical display, high DPI, visual quality and responsiveness not proven by offscreen CI"
+    },
+    {
+      "id": "distribution",
+      "status": "BLOCKED",
+      "claim": "Repository license not selected; third-party legal review pending"
+    }
+  ]
+}

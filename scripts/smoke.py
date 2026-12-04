@@ -1,5 +1,5 @@
 """Exercise actual installed public paths; no network calls."""
-import argparse,json,subprocess,sys,tempfile
+import argparse,json,subprocess,sys,tempfile,shutil
 from pathlib import Path
 import numpy as np
 from aetherquantum import Circuit,RunSpec,simulate,Project,save_project,load_project
@@ -8,6 +8,7 @@ from aetherquantum.project import simulation_hash
 p=argparse.ArgumentParser()
 p.add_argument("--video",action="store_true")
 p.add_argument("--gui",action="store_true")
+p.add_argument("--evidence-dir",type=Path)
 a=p.parse_args()
 with tempfile.TemporaryDirectory() as d:
     root=Path(d); c=Circuit.empty(2,2).h(0).cx(0,1).measure([0,1],[0,1])
@@ -29,9 +30,21 @@ with tempfile.TemporaryDirectory() as d:
         cli("animate",path,"--mode","terminal_shots","--shots",128,"--out",root/"bell.mp4","--fps",30,"--duration",6)
         manifest=json.loads((root/"bell.frames.json").read_text())
         assert len(manifest["frames"])==180
+        from PIL import Image
+        assert Image.open(root/"bell.png").size==(1920,1080)
+        import xml.etree.ElementTree as ET
+        assert ET.parse(root/"bell.svg").getroot().tag.endswith("svg")
+        if a.evidence_dir:
+            a.evidence_dir.mkdir(parents=True,exist_ok=True)
+            for name in ("bell.mp4","bell.png","bell.svg","bell.frames.json","bell.srt"):shutil.copyfile(root/name,a.evidence_dir/name)
+            shutil.copytree(root/"run",a.evidence_dir/"bell-run",dirs_exist_ok=True)
     if a.gui:
         from PySide6 import QtWidgets
         from aetherquantum.studio import Studio
         app=QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
-        w=Studio(Project((c,)));w.show();app.processEvents();w.result=simulate(c);w.draw();w.canvas.draw();app.processEvents();w.close()
+        w=Studio(Project((c,)));w.show();app.processEvents();w.result=simulate(c);w.draw();w.canvas.draw();app.processEvents()
+        if a.evidence_dir:
+            a.evidence_dir.mkdir(parents=True,exist_ok=True)
+            assert w.grab().save(str(a.evidence_dir/"studio-offscreen.png"))
+        w.close()
 print("AetherQuantum smoke passed")
